@@ -68,11 +68,22 @@ small{color:var(--mu);opacity:.75;font-size:12.5px}
 
   var shown = false, tries = 0;
   function show() {
-    if (shown) return; shown = true;
+    if (shown || !document.getElementById("box")) return; shown = true;
     document.getElementById("h").textContent = T[0];
     document.getElementById("p").textContent = T[1];
     document.getElementById("s").textContent = T[2];
     document.getElementById("box").classList.add("on");
+  }
+  // Uygulamayı bu sayfanın içine yükle: adres Telegram'a kayıtlı adres olarak kalır, böylece
+  // "botu aç / paylaş / gruba ekle" gibi Telegram düğmeleri çalışır (başka adrese geçince Telegram bunları engelliyor).
+  var base = api.replace(/\/+$/, "") + "/";
+  function load() {
+    return fetch(base + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) throw 0; return r.text() })
+      .then(function (html) {
+        if (html.indexOf("<head>") < 0) throw 0;
+        html = html.replace("<head>", '<head><base href="' + base + '">');
+        shown = true; document.open(); document.write(html); document.close();
+      });
   }
   function check() {
     if (!api) { show(); return }
@@ -81,7 +92,7 @@ small{color:var(--mu);opacity:.75;font-size:12.5px}
     var to = setTimeout(function () { ctl && ctl.abort() }, 5000);
     fetch(api.replace(/\/+$/, "") + "/health?t=" + Date.now(), {cache: "no-store", signal: ctl && ctl.signal})
       .then(function (r) { clearTimeout(to); return r.ok ? r.text() : Promise.reject() })
-      .then(function (t) { if (String(t).trim() !== "ok") throw 0; location.replace(target) })
+      .then(function (t) { if (String(t).trim() !== "ok") throw 0; return load() })
       .catch(function () { clearTimeout(to); show(); setTimeout(check, tries < 20 ? 3000 : 6000) });
   }
   // açılış hızlıysa ekran hiç görünmez; 700 ms'den uzun sürerse bakım ekranı çıkar
