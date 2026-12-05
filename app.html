@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Global Müzik</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#1a0f1a;--card:rgba(255,150,210,.07);--line:rgba(255,160,215,.12);--tx:#fff3f9;--mu:#d7a9c3;--a1:#ff4fa3;--a2:#c84dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:grid;place-items:center;padding:32px;text-align:center;
+  background:radial-gradient(60% 45% at 20% 15%,rgba(255,79,163,.22),transparent 70%),radial-gradient(55% 40% at 85% 25%,rgba(200,77,255,.16),transparent 70%),var(--bg)}
+#box{max-width:340px;opacity:0;transition:opacity .35s}
+#box.on{opacity:1}
+.logo{width:88px;height:88px;border-radius:26px;margin:0 auto 22px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 18px 50px rgba(255,79,163,.35);animation:pulse 2.4s ease-in-out infinite}
+.logo svg{width:44px;height:44px;fill:#fff}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+h1{font-size:22px;font-weight:800;margin-bottom:8px}
+p{color:var(--mu);font-size:15px;line-height:1.5}
+.bar{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin:26px auto 12px;width:180px}
+.bar i{display:block;height:100%;width:40%;border-radius:5px;background:linear-gradient(90deg,var(--a1),var(--a2));animation:slide 1.3s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+small{color:var(--mu);opacity:.75;font-size:12.5px}
+</style>
+</head>
+<body>
+<div id="box">
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></div>
+  <h1 id="h">Global Müzik</h1>
+  <p id="p"></p>
+  <div class="bar"><i></i></div>
+  <small id="s"></small>
+</div>
+<script>
+(function () {
+  var tg = window.Telegram && Telegram.WebApp;
+  try { tg.ready(); tg.expand(); tg.setHeaderColor("#1a0f1a"); tg.setBackgroundColor("#1a0f1a"); tg.setBottomBarColor && tg.setBottomBarColor("#1f1019") } catch (e) {}
+  var L = {
+    tr: ["Kısa bir bakımdayız", "Global Müzik yeniden başlatılıyor. Birkaç saniye içinde kendiliğinden açılacak.", "Bağlanılıyor…"],
+    en: ["Quick maintenance", "Global Music is restarting. It will open by itself in a few seconds.", "Connecting…"],
+    az: ["Qısa texniki işdəyik", "Global Müzik yenidən başladılır. Bir neçə saniyəyə özü açılacaq.", "Qoşulur…"],
+    ru: ["Небольшое обслуживание", "Global Music перезапускается. Откроется само через несколько секунд.", "Подключение…"],
+    uk: ["Невелике обслуговування", "Global Music перезапускається. Відкриється само за кілька секунд.", "Підключення…"],
+    ar: ["صيانة قصيرة", "يتم إعادة تشغيل Global Music. سيفتح تلقائياً خلال ثوانٍ.", "جارٍ الاتصال…"],
+    fa: ["تعمیر کوتاه", "Global Music در حال راه‌اندازی دوباره است. چند ثانیه دیگر خودش باز می‌شود.", "در حال اتصال…"],
+    de: ["Kurze Wartung", "Global Music startet neu. Es öffnet sich in wenigen Sekunden von selbst.", "Verbinde…"],
+    fr: ["Courte maintenance", "Global Music redémarre. Il s’ouvrira tout seul dans quelques secondes.", "Connexion…"],
+    es: ["Mantenimiento breve", "Global Music se está reiniciando. Se abrirá solo en unos segundos.", "Conectando…"],
+    pt: ["Manutenção rápida", "O Global Music está reiniciando. Vai abrir sozinho em alguns segundos.", "Conectando…"],
+    it: ["Breve manutenzione", "Global Music si sta riavviando. Si aprirà da solo tra pochi secondi.", "Connessione…"],
+    id: ["Pemeliharaan singkat", "Global Music sedang dimulai ulang. Akan terbuka sendiri dalam beberapa detik.", "Menghubungkan…"],
+    ku: ["Lênêrîneke kurt", "Global Music ji nû ve dest pê dike. Di çend çirkeyan de bi xwe vedibe.", "Tê girêdan…"]
+  };
+  var lc = "";
+  try { lc = (tg.initDataUnsafe.user.language_code || "").slice(0, 2) } catch (e) {}
+  if (!lc) lc = (navigator.language || "en").slice(0, 2);
+  var T = L[lc] || (lc === "tr" ? L.tr : L.en);
+  if (lc === "ar" || lc === "fa") document.documentElement.dir = "rtl";
+
+  var q = new URLSearchParams(location.search);
+  var api = q.get("api") || "";
+  try { if (api) localStorage.setItem("gm_api", api); else api = localStorage.getItem("gm_api") || "" } catch (e) {}
+  q.delete("api");
+  var rest = q.toString();
+  var target = api.replace(/\/+$/, "") + "/" + (rest ? "?" + rest : "") + location.hash;
+
+  var shown = false, tries = 0;
+  function show() {
+    if (shown) return; shown = true;
+    document.getElementById("h").textContent = T[0];
+    document.getElementById("p").textContent = T[1];
+    document.getElementById("s").textContent = T[2];
+    document.getElementById("box").classList.add("on");
+  }
+  function check() {
+    if (!api) { show(); return }
+    tries++;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { ctl && ctl.abort() }, 5000);
+    fetch(api.replace(/\/+$/, "") + "/health?t=" + Date.now(), {cache: "no-store", signal: ctl && ctl.signal})
+      .then(function (r) { clearTimeout(to); return r.ok ? r.text() : Promise.reject() })
+      .then(function (t) { if (String(t).trim() !== "ok") throw 0; location.replace(target) })
+      .catch(function () { clearTimeout(to); show(); setTimeout(check, tries < 20 ? 3000 : 6000) });
+  }
+  // açılış hızlıysa ekran hiç görünmez; 700 ms'den uzun sürerse bakım ekranı çıkar
+  setTimeout(show, 700);
+  check();
+})();
+</script>
+</body>
+</html>
