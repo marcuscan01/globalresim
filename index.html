@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Global Müzik — Telegram'da birlikte dinle, birlikte izle</title>
+<meta name="description" content="Telegram gruplarında sesli sohbette müzik çal, arkadaşlarınla video izle, canlı TV ve radyo aç. 20 dilde, ücretsiz.">
+<meta name="theme-color" content="#1a0f1a">
+<meta property="og:title" content="Global Müzik">
+<meta property="og:description" content="Telegram'da birlikte dinle, birlikte izle. 20 dilde müzik botu ve mini uygulama.">
+<meta property="og:image" content="https://globalmuzikapp.com/welcome.png">
+<meta property="og:url" content="https://globalmuzikapp.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fa3'/%3E%3Cstop offset='1' stop-color='%23c84dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M40 14v24.5a7.5 7.5 0 1 1-4-6.6V22h-8v-8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#140b14;--bg2:#1a0f1a;--card:rgba(255,150,210,.06);--card2:rgba(255,150,210,.1);--line:rgba(255,160,215,.13);
+  --tx:#fff3f9;--mu:#cfa3bd;--mu2:#9d7790;--a1:#ff4fa3;--a2:#c84dff;--grad:linear-gradient(135deg,#ff4fa3,#c84dff);
+  --r:22px;--max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--tx);font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.grad-tx{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* arka plan ışıkları */
+.bgfx{position:absolute;top:0;left:0;right:0;height:1300px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+header,main,footer{position:relative;z-index:1}
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0}
+.g1{width:620px;height:620px;background:#ff4fa3;top:-260px;left:-200px;opacity:.28}
+.g2{width:560px;height:560px;background:#8a3dff;top:120px;right:-220px;opacity:.3}
+
+/* üst menü */
+header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);
+  background:transparent;border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+header.scrolled{border-bottom-color:var(--line);background:rgba(20,11,20,.78)}
+.nav{height:72px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,79,163,.35)}
+.logo svg{width:20px;height:20px}
+.links{display:flex;gap:26px;margin-inline-start:auto;font-size:15px;font-weight:600;color:var(--mu)}
+.links a:hover{color:var(--tx)}
+.lang{position:relative}
+.lang button{display:flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lang ul{position:absolute;top:48px;inset-inline-end:0;width:220px;max-height:360px;overflow:auto;list-style:none;padding:6px;border-radius:16px;
+  background:#22131f;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);display:none}
+.lang.open ul{display:block}
+.lang li a{display:flex;gap:10px;padding:9px 11px;border-radius:10px;font-size:14.5px}
+.lang li a:hover,.lang li a.on{background:var(--card2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:16px;font-weight:700;font-size:16px;
+  transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 12px 34px rgba(255,79,163,.38)}
+.btn-p:hover{box-shadow:0 16px 44px rgba(255,79,163,.5)}
+.btn-s{background:var(--card2);border:1px solid var(--line);color:var(--tx)}
+.btn-s:hover{background:rgba(255,150,210,.15)}
+.btn-sm{height:42px;padding:0 18px;border-radius:13px;font-size:14.5px}
+
+/* giriş */
+.hero{position:relative;padding:70px 0 40px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);
+  font-size:13.5px;font-weight:600;color:var(--mu)}
+.pill b{background:var(--grad);color:#fff;padding:3px 9px;border-radius:99px;font-size:12px}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;letter-spacing:-2px;font-weight:800;margin:22px 0 20px}
+.lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--mu);max-width:540px}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.trust{display:flex;align-items:center;gap:14px;margin-top:30px;color:var(--mu2);font-size:14px;font-weight:600;flex-wrap:wrap}
+.flags{display:flex}
+.flags span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#2a1726;border:2px solid var(--bg);margin-inline-start:-8px}
+.flags span:first-child{margin-inline-start:0}
+
+/* telefonlar */
+.phones{position:relative;height:690px}
+.phone{position:absolute;width:290px;aspect-ratio:390/935;border-radius:46px;padding:10px;background:linear-gradient(160deg,#3a2436,#1c0f1a);
+  box-shadow:0 50px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,190,230,.14) inset}
+.scr{width:100%;height:100%;border-radius:37px;overflow:hidden;background:#1a0f1a;display:flex;flex-direction:column}
+.scr img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top}
+.sb{flex:none;height:9.5%;display:flex;align-items:center;justify-content:space-between;padding:0 11% 0 12%;font-style:normal;font-size:12px;font-weight:700}
+.sb em{width:22px;height:10px;border-radius:3px;border:1.5px solid rgba(255,255,255,.8);position:relative}.sb em::after{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;background:#fff;border-radius:1px}
+.phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#000;z-index:2}
+.p1{left:50%;top:0;transform:translateX(-50%);z-index:3}
+.p2{left:0;top:70px;transform:rotate(-8deg) scale(.86);z-index:2;opacity:.92}
+.p3{right:0;top:70px;transform:rotate(8deg) scale(.86);z-index:2;opacity:.92}
+
+/* bölümler */
+section{position:relative;padding:96px 0}
+.eyebrow{font-size:13.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--a1)}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.12;letter-spacing:-1.2px;font-weight:800;margin:12px 0 14px}
+.sub{color:var(--mu);font-size:18px;max-width:620px}
+.center{text-align:center}.center .sub{margin:0 auto}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+.f{padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
+.f:hover{transform:translateY(-4px);background:var(--card2);border-color:rgba(255,120,190,.3)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.ic svg{width:24px;height:24px;color:#fff}
+.f h3{font-size:18px;font-weight:700;letter-spacing:-.2px;margin-bottom:6px}
+.f p{color:var(--mu);font-size:15px}
+.i1{background:linear-gradient(135deg,#ff4fa3,#ff7ac0)}.i2{background:linear-gradient(135deg,#a45bff,#7b3cff)}
+.i3{background:linear-gradient(135deg,#3d8bff,#2f5bdc)}.i4{background:linear-gradient(135deg,#ff9a3d,#f0652f)}
+.i5{background:linear-gradient(135deg,#21c48a,#139a6b)}.i6{background:linear-gradient(135deg,#ffcf3d,#f59e0b)}
+.i7{background:linear-gradient(135deg,#ff5c7a,#e11d48)}.i8{background:linear-gradient(135deg,#22c3ee,#0891b2)}
+
+.show{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.show.rev .txt{order:2}
+.show .shot{display:flex;justify-content:center;position:relative}
+.show .shot::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:var(--grad);filter:blur(100px);opacity:.25;top:50%;left:50%;transform:translate(-50%,-50%)}
+.show .phone{position:relative;width:300px}
+.ticks{list-style:none;margin-top:26px;display:grid;gap:14px}
+.ticks li{display:flex;gap:13px;align-items:flex-start;font-size:16.5px}
+.ticks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;margin-top:1px;background:var(--grad);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.step{padding:30px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);position:relative}
+.num{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:18px}
+.step h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.step p{color:var(--mu);font-size:15.5px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(255,79,163,.14);color:#ffb3d9;padding:2px 7px;border-radius:7px}
+
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:44px}
+.langs span{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+
+.band{margin:0 24px;border-radius:32px;padding:72px 30px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(255,79,163,.45),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(138,61,255,.5),transparent 55%),#22101f;
+  border:1px solid rgba(255,140,200,.22);max-width:var(--max);margin-inline:auto}
+.band h2{margin-top:0}
+.band .cta{justify-content:center}
+
+footer{padding:56px 0 40px;margin-top:96px;border-top:1px solid var(--line);color:var(--mu2);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:600;color:var(--mu)}
+.foot nav a:hover{color:var(--tx)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero .wrap,.show{grid-template-columns:1fr}
+  .show.rev .txt{order:0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .links{display:none}
+  .lang{margin-inline-start:auto}
+  .hero{padding-top:40px}
+  .phones{height:540px;max-width:440px;width:100%;margin:0 auto}
+  .phone{width:240px}
+  .p2{left:0}.p3{right:0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .nav .btn-sm{display:none}
+  h1{letter-spacing:-1.4px}
+  .cta .btn{flex:1}
+  .grid{grid-template-columns:1fr}
+  .phones{height:470px}
+  .phone{width:210px;border-radius:36px;padding:8px}
+  .scr{border-radius:29px}.sb{font-size:10px}
+  .phone::before{top:15px;width:64px;height:19px}
+  .p2{transform:rotate(-8deg) scale(.8);left:-24px}.p3{transform:rotate(8deg) scale(.8);right:-24px}
+  section{padding:72px 0}
+  .show .phone{width:250px}
+  .band{margin:0 16px;padding:52px 22px}
+}
+[dir=rtl] .p2{transform:rotate(8deg) scale(.86)}[dir=rtl] .p3{transform:rotate(-8deg) scale(.86)}
+</style>
+</head>
+<body>
+
+<div class="bgfx"><div class="glow g1"></div><div class="glow g2"></div></div>
+<header id="hdr">
+ <div class="wrap nav">
+  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M16 3v11.2a3.8 3.8 0 1 1-2-3.35V7h-4V3z"/></svg></span>Global Müzik</a>
+  <nav class="links"><a href="#ozellikler" data-i="nav_features"></a><a href="#nasil" data-i="nav_how"></a><a href="#diller" data-i="nav_langs"></a></nav>
+  <div class="lang" id="lang"><button type="button" id="langbtn"><span id="langcur">🇹🇷 Türkçe</span><svg width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg></button><ul id="langlist"></ul></div>
+  <a class="btn btn-p btn-sm" href="https://t.me/globalmuzikbot" data-i="open_tg"></a>
+ </div>
+</header>
+
+<main>
+<div class="hero">
+ <div class="wrap">
+  <div class="reveal">
+   <span class="pill"><b data-i="pill_new"></b><span data-i="pill"></span></span>
+   <h1><span data-i="h1a"></span><br><span class="grad-tx" data-i="h1b"></span></h1>
+   <p class="lead" data-i="lead"></p>
+   <div class="cta">
+    <a class="btn btn-p" href="https://t.me/globalmuzikbot?startgroup=true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg><span data-i="add_group"></span></a>
+    <a class="btn btn-s" href="https://t.me/globalmuzikbot?startapp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.6 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 2.9c.9-.3 1.7.2 1.5 1.7z"/></svg><span data-i="open_app"></span></a>
+   </div>
+   <div class="trust"><div class="flags"><span>🇹🇷</span><span>🇺🇸</span><span>🇩🇪</span><span>🇸🇦</span><span>🇷🇺</span><span>🇯🇵</span></div><span data-i="trust"></span></div>
+  </div>
+  <div class="phones reveal">
+   <div class="phone p2"><div class="scr"><i class="sb"><b>9:41</b><em></em></i><img src="img/video.webp" alt="" loading="eager"></div></div>
+   <div class="phone p3"><div class="scr"><i class="sb"><b>9:41</b><em></em></i><img src="img/discover.webp" alt="" loading="eager"></div></div>
+   <div class="phone p1"><div class="scr"><i class="sb"><b>9:41</b><em></em></i><img src="img/music.webp" alt="" loading="eager"></div></div>
+  </div>
+ </div>
+</div>
+
+<section id="ozellikler">
+ <div class="wrap center reveal">
+  <div class="eyebrow" data-i="feat_eye"></div>
+  <h2 data-i="feat_h"></h2>
+  <p class="sub" data-i="feat_sub"></p>
+ </div>
+ <div class="wrap grid">
+  <div class="f reveal"><div class="ic i1"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4zm-7 9a1 1 0 0 1 2 0 5 5 0 0 0 10 0 1 1 0 0 1 2 0 7 7 0 0 1-6 6.9V20h3a1 1 0 0 1 0 2H8a1 1 0 0 1 0-2h3v-2.1A7 7 0 0 1 5 11z"/></svg></div><h3 data-i="f1"></h3><p data-i="f1d"></p></div>
+  <div class="f reveal"><div class="ic i2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></div><h3 data-i="f2"></h3><p data-i="f2d"></p></div>
+  <div class="f reveal"><div class="ic i3"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 6h-7.6l3.3-3.3-.7-.7L12 6 8 2l-.7.7L10.6 6H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 14H3V8h18z"/></svg></div><h3 data-i="f3"></h3><p data-i="f3d"></p></div>
+  <div class="f reveal"><div class="ic i4"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 6.3 15.6 1.4l.7 1.8L8.6 6.2H20a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.2c0-.9.5-1.6 1.2-1.9zM8 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12-6h-6v2h6zm0 4h-6v2h6z"/></svg></div><h3 data-i="f4"></h3><p data-i="f4d"></p></div>
+  <div class="f reveal"><div class="ic i5"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 5h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z"/></svg></div><h3 data-i="f5"></h3><p data-i="f5d"></p></div>
+  <div class="f reveal"><div class="ic i6"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1a5 5 0 0 0 4.4 5 5 5 0 0 0 3.6 2.9V19H7v2h10v-2h-4v-3.1A5 5 0 0 0 16.6 13 5 5 0 0 0 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.8A3 3 0 0 1 5 8zm14 0a3 3 0 0 1-2 2.8V7h2z"/></svg></div><h3 data-i="f6"></h3><p data-i="f6d"></p></div>
+  <div class="f reveal"><div class="ic i7"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-9-5.3-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.7-9 12-9 12z"/></svg></div><h3 data-i="f7"></h3><p data-i="f7d"></p></div>
+  <div class="f reveal"><div class="ic i8"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8zM12 20a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6a15.7 15.7 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6zM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg></div><h3 data-i="f8"></h3><p data-i="f8d"></p></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap show">
+  <div class="txt reveal">
+   <div class="eyebrow" data-i="s1_eye"></div>
+   <h2 data-i="s1_h"></h2>
+   <p class="sub" data-i="s1_p"></p>
+   <ul class="ticks"><li data-i="s1_t1"></li><li data-i="s1_t2"></li><li data-i="s1_t3"></li></ul>
+  </div>
+  <div class="shot reveal"><div class="phone"><div class="scr"><i class="sb"><b>9:41</b><em></em></i><img src="img/room.webp" alt="" loading="lazy"></div></div></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap show rev">
+  <div class="txt reveal">
+   <div class="eyebrow" data-i="s2_eye"></div>
+   <h2 data-i="s2_h"></h2>
+   <p class="sub" data-i="s2_p"></p>
+   <ul class="ticks"><li data-i="s2_t1"></li><li data-i="s2_t2"></li><li data-i="s2_t3"></li></ul>
+  </div>
+  <div class="shot reveal"><div class="phone"><div class="scr"><i class="sb"><b>9:41</b><em></em></i><img src="img/profile.webp" alt="" loading="lazy"></div></div></div>
+ </div>
+</section>
+
+<section id="nasil">
+ <div class="wrap center reveal">
+  <div class="eyebrow" data-i="how_eye"></div>
+  <h2 data-i="how_h"></h2>
+ </div>
+ <div class="wrap steps">
+  <div class="step reveal"><div class="num">1</div><h3 data-i="st1"></h3><p data-i="st1d"></p></div>
+  <div class="step reveal"><div class="num">2</div><h3 data-i="st2"></h3><p data-i="st2d"></p></div>
+  <div class="step reveal"><div class="num">3</div><h3 data-i="st3"></h3><p data-i="st3d"></p></div>
+ </div>
+</section>
+
+<section id="diller">
+ <div class="wrap center reveal">
+  <div class="eyebrow" data-i="lang_eye"></div>
+  <h2 data-i="lang_h"></h2>
+  <p class="sub" data-i="lang_p"></p>
+  <div class="langs" id="langchips"></div>
+ </div>
+</section>
+
+<div class="band reveal">
+ <h2 data-i="band_h"></h2>
+ <p class="sub" style="margin:0 auto" data-i="band_p"></p>
+ <div class="cta">
+  <a class="btn btn-p" href="https://t.me/globalmuzikbot?startgroup=true" data-i="add_group"></a>
+  <a class="btn btn-s" href="https://t.me/sefirmedia" data-i="community"></a>
+  <a class="btn btn-s" href="https://t.me/DunyaMarkasi"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 9.5 8.3 3 9l5 4.4L6.5 20 12 16.6 17.5 20 16 13.4 21 9l-6.5-.7z"/></svg><span data-i="owner"></span></a>
+ </div>
+</div>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M16 3v11.2a3.8 3.8 0 1 1-2-3.35V7h-4V3z"/></svg></span>Global Müzik</a>
+  <nav><a href="https://t.me/globalmuzikbot">@globalmuzikbot</a><a href="https://t.me/sefirmedia" data-i="community"></a><a href="https://t.me/DunyaMarkasi" data-i="contact"></a></nav>
+  <div>© <span id="yr"></span> Global Müzik</div>
+ </div>
+</footer>
+
+<script>
+const LANGS = [["tr","🇹🇷","Türkçe"],["en","🇺🇸","English"],["az","🇦🇿","Azərbaycan"],["ru","🇷🇺","Русский"],["ar","🇸🇦","العربية"],["de","🇩🇪","Deutsch"],
+ ["fr","🇫🇷","Français"],["es","🇪🇸","Español"],["pt","🇧🇷","Português"],["it","🇮🇹","Italiano"],["fa","🇮🇷","فارسی"],["uk","🇺🇦","Українська"],["id","🇮🇩","Indonesia"],
+ ["hi","🇮🇳","हिन्दी"],["ku","KU","Kurdî"],["el","🇬🇷","Ελληνικά"],["sk","🇸🇰","Slovenčina"],["ja","🇯🇵","日本語"],["zh","🇨🇳","中文"],["ko","🇰🇷","한국어"]];
+const I = {
+"tr": {
+"nav_features": "Özellikler",
+"nav_how": "Nasıl çalışır",
+"nav_langs": "Diller",
+"open_tg": "Telegram'da Aç",
+"pill_new": "Yeni",
+"pill": "Keşfet kartları, profil ve turnuvalar geldi",
+"h1a": "Telegram'da birlikte dinle,",
+"h1b": "birlikte izle.",
+"lead": "Grubunun sesli sohbetinde şarkı çal, arkadaşlarınla aynı anda video izle, canlı TV ve radyo aç. Hepsi Telegram'ın içinde, uygulama indirmeden.",
+"add_group": "Grubuna Ekle",
+"open_app": "Uygulamayı Aç",
+"trust": "20 dilde, ücretsiz",
+"feat_eye": "Özellikler",
+"feat_h": "Bir botta her şey",
+"feat_sub": "Müzikten canlı yayına, oyundan şarkı sözlerine kadar grubunu canlandıracak her şey tek yerde.",
+"f1": "Sesli sohbette müzik",
+"f1d": "Şarkı adını yaz, bot grubun sesli sohbetinde yüksek kaliteyle çalsın. Sıra, karışık çalma ve tekrar hazır.",
+"f2": "Birlikte izle",
+"f2d": "Film, dizi ve klipleri arkadaşlarınla aynı anda izle; tepki gönder, sohbet et, sesli konuş.",
+"f3": "Canlı TV",
+"f3d": "Ülkendeki ulusal kanalları tek dokunuşla aç, odada birlikte izle.",
+"f4": "Radyo",
+"f4d": "Dünyanın dört bir yanından binlerce canlı radyo, türlere göre ayrılmış.",
+"f5": "Şarkı sözleri",
+"f5d": "Çalan şarkının sözleri karaoke gibi akar. Sözünü hatırladığın şarkıyı bile bulur.",
+"f6": "Oyunlar ve turnuva",
+"f6d": "Şarkı tahmin, \"Bu şarkıyı bitir\" ve gruplar arası haftalık turnuva.",
+"f7": "Keşfet kartları",
+"f7d": "Sağa kaydır beğen, sola kaydır geç. Ülkenin listelerinden yeni şarkılar keşfet.",
+"f8": "20 dil",
+"f8d": "Grubun hangi dili seçerse komutlar, menüler ve içerik o dilde ve o ülkeye göre.",
+"s1_eye": "Birlikte izle",
+"s1_h": "Uzakta olsanız bile aynı koltukta gibi",
+"s1_p": "Bir video aç, arkadaşlarını davet et. Herkes aynı anda aynı sahneyi izler.",
+"s1_t1": "Anlık tepkiler ve canlı sohbet",
+"s1_t2": "Odada sesli konuşma",
+"s1_t3": "Tek dokunuşla grubun sesli sohbetinde oynat",
+"s2_eye": "Senin müziğin",
+"s2_h": "Dinledikçe sana özel hale gelir",
+"s2_p": "Profilinde dinleme süren, en sevdiğin sanatçılar ve kazandığın rozetler görünür.",
+"s2_t1": "Beğeniler ve kendi çalma listelerin",
+"s2_t2": "Sanatçı sayfaları ve popüler şarkılar",
+"s2_t3": "Kilit ekranından kontrol",
+"how_eye": "Nasıl çalışır",
+"how_h": "Üç adımda başla",
+"st1": "Botu grubuna ekle",
+"st1d": "\"Grubuna Ekle\" butonuna bas, grubunu seç ve botu yönetici yap.",
+"st2": "Sesli sohbeti başlat",
+"st2d": "Grubunda sesli sohbeti aç; asistan hesabımız kendiliğinden katılır.",
+"st3": "Şarkını iste",
+"st3d": "<code>/oynat şarkı adı</code> yaz, müzik başlasın. Tüm komutlar için <code>/yardim</code>.",
+"lang_eye": "Diller",
+"lang_h": "Dünyanın her yerinden, kendi dilinde",
+"lang_p": "Her dil özenle çevrildi; müzik, TV ve radyo o ülkenin kendisinden gelir.",
+"band_h": "Grubunu şimdi canlandır",
+"band_p": "Ücretsiz. Kurulum gerekmez. Bir dakikada hazır.",
+"community": "Topluluk kanalı",
+"contact": "İletişim",
+"owner": "Sahip"
+},
+"en": {
+"nav_features": "Features",
+"nav_how": "How it works",
+"nav_langs": "Languages",
+"open_tg": "Open in Telegram",
+"pill_new": "New",
+"pill": "Discover cards, profiles and tournaments are here",
+"h1a": "Listen together,",
+"h1b": "watch together on Telegram.",
+"lead": "Play songs in your group's voice chat, watch videos with friends at the same time, tune in to live TV and radio. All inside Telegram, nothing to install.",
+"add_group": "Add to Group",
+"open_app": "Open the App",
+"trust": "20 languages, free",
+"feat_eye": "Features",
+"feat_h": "Everything in one bot",
+"feat_sub": "From music to live broadcasts, from games to lyrics: everything your group needs to come alive, in one place.",
+"f1": "Music in voice chat",
+"f1d": "Type a song name and the bot plays it in your group's voice chat in high quality. Queue, shuffle and repeat included.",
+"f2": "Watch together",
+"f2d": "Watch films, series and clips with friends in sync; send reactions, chat and talk by voice.",
+"f3": "Live TV",
+"f3d": "Open your country's national channels with one tap and watch them together in a room.",
+"f4": "Radio",
+"f4d": "Thousands of live radio stations from around the world, sorted by genre.",
+"f5": "Lyrics",
+"f5d": "Lyrics of the playing song scroll like karaoke. It even finds a song from a line you remember.",
+"f6": "Games and tournament",
+"f6d": "Song guessing, \"Finish the lyrics\" and a weekly tournament between groups.",
+"f7": "Discover cards",
+"f7d": "Swipe right to like, left to skip. Discover new songs from your country's charts.",
+"f8": "20 languages",
+"f8d": "Whatever language your group picks, commands, menus and content follow that language and country.",
+"s1_eye": "Watch together",
+"s1_h": "Side by side, even when you're far apart",
+"s1_p": "Open a video and invite your friends. Everyone watches the same scene at the same moment.",
+"s1_t1": "Instant reactions and live chat",
+"s1_t2": "Voice talk in the room",
+"s1_t3": "Play it in your group's voice chat with one tap",
+"s2_eye": "Your music",
+"s2_h": "The more you listen, the more it's yours",
+"s2_p": "Your profile shows your listening time, favourite artists and the badges you've earned.",
+"s2_t1": "Likes and your own playlists",
+"s2_t2": "Artist pages and popular songs",
+"s2_t3": "Lock screen controls",
+"how_eye": "How it works",
+"how_h": "Start in three steps",
+"st1": "Add the bot to your group",
+"st1d": "Tap \"Add to Group\", choose your group and make the bot an admin.",
+"st2": "Start a voice chat",
+"st2d": "Open a voice chat in your group; our assistant account joins automatically.",
+"st3": "Request your song",
+"st3d": "Type <code>/play song name</code> and the music starts. For all commands: <code>/help</code>.",
+"lang_eye": "Languages",
+"lang_h": "From anywhere in the world, in your own language",
+"lang_p": "Every language is carefully translated; music, TV and radio come from that country itself.",
+"band_h": "Bring your group to life now",
+"band_p": "Free. No setup needed. Ready in a minute.",
+"community": "Community channel",
+"contact": "Contact",
+"owner": "Owner"
+},
+"az": {
+"nav_features": "Xüsusiyyətlər",
+"nav_how": "Necə işləyir",
+"nav_langs": "Dillər",
+"open_tg": "Telegram-da aç",
+"pill_new": "Yeni",
+"pill": "Kəşf kartları, profil və turnirlər gəldi",
+"h1a": "Telegram-da birlikdə dinlə,",
+"h1b": "birlikdə izlə.",
+"lead": "Qrupunun səsli söhbətində mahnı çal, dostlarınla eyni anda video izlə, canlı TV və radio aç. Hamısı Telegram-ın içində, heç nə yükləmədən.",
+"add_group": "Qrupuna əlavə et",
+"open_app": "Tətbiqi aç",
+"trust": "20 dildə, pulsuz",
+"feat_eye": "Xüsusiyyətlər",
+"feat_h": "Bir botda hər şey",
+"feat_sub": "Musiqidən canlı yayıma, oyunlardan mahnı sözlərinə qədər qrupunu canlandıracaq hər şey bir yerdə.",
+"f1": "Səsli söhbətdə musiqi",
+"f1d": "Mahnının adını yaz, bot onu qrupun səsli söhbətində yüksək keyfiyyətlə çalsın. Növbə, qarışıq ifa və təkrar hazırdır.",
+"f2": "Birlikdə izlə",
+"f2d": "Film, serial və klipləri dostlarınla eyni anda izlə; reaksiya göndər, yazış, səsli danış.",
+"f3": "Canlı TV",
+"f3d": "Ölkəndəki milli kanalları bir toxunuşla aç, otaqda birlikdə izlə.",
+"f4": "Radio",
+"f4d": "Dünyanın hər yerindən minlərlə canlı radio, janrlara görə ayrılıb.",
+"f5": "Mahnı sözləri",
+"f5d": "Çalan mahnının sözləri karaoke kimi axır. Sözünü xatırladığın mahnını belə tapır.",
+"f6": "Oyunlar və turnir",
+"f6d": "Mahnı tapmaca, \"Mahnını tamamla\" və qruplararası həftəlik turnir.",
+"f7": "Kəşf kartları",
+"f7d": "Sağa sürüşdür bəyən, sola sürüşdür keç. Ölkənin siyahılarından yeni mahnılar kəşf et.",
+"f8": "20 dil",
+"f8d": "Qrupun hansı dili seçsə, əmrlər, menyular və məzmun o dildə və o ölkəyə uyğun olur.",
+"s1_eye": "Birlikdə izlə",
+"s1_h": "Uzaqda olsanız belə, yan-yana kimi",
+"s1_p": "Bir video aç, dostlarını dəvət et. Hamı eyni anda eyni səhnəni izləyir.",
+"s1_t1": "Ani reaksiyalar və canlı söhbət",
+"s1_t2": "Otaqda səsli danışıq",
+"s1_t3": "Bir toxunuşla qrupun səsli söhbətində oynat",
+"s2_eye": "Sənin musiqin",
+"s2_h": "Dinlədikcə sənə xas olur",
+"s2_p": "Profilində dinləmə vaxtın, sevimli ifaçıların və qazandığın nişanlar görünür.",
+"s2_t1": "Bəyənmələr və öz siyahıların",
+"s2_t2": "İfaçı səhifələri və populyar mahnılar",
+"s2_t3": "Kilid ekranından idarə",
+"how_eye": "Necə işləyir",
+"how_h": "Üç addımda başla",
+"st1": "Botu qrupuna əlavə et",
+"st1d": "\"Qrupuna əlavə et\" düyməsinə bas, qrupunu seç və botu admin et.",
+"st2": "Səsli söhbəti başlat",
+"st2d": "Qrupunda səsli söhbəti aç; köməkçi hesabımız avtomatik qoşulur.",
+"st3": "Mahnını istə",
+"st3d": "<code>/cal mahnı adı</code> yaz, musiqi başlasın. Bütün əmrlər üçün <code>/komek</code>.",
+"lang_eye": "Dillər",
+"lang_h": "Dünyanın hər yerindən, öz dilində",
+"lang_p": "Hər dil diqqətlə tərcümə olunub; musiqi, TV və radio həmin ölkənin özündən gəlir.",
+"band_h": "Qrupunu indi canlandır",
+"band_p": "Pulsuz. Quraşdırma lazım deyil. Bir dəqiqəyə hazırdır.",
+"community": "İcma kanalı",
+"contact": "Əlaqə",
+"owner": "Sahib"
+},
+"ru": {
+"nav_features": "Возможности",
+"nav_how": "Как это работает",
+"nav_langs": "Языки",
+"open_tg": "Открыть в Telegram",
+"pill_new": "Новое",
+"pill": "Карточки открытий, профиль и турниры уже здесь",
+"h1a": "Слушайте вместе,",
+"h1b": "смотрите вместе в Telegram.",
+"lead": "Включайте песни в голосовом чате группы, смотрите видео с друзьями одновременно, открывайте ТВ и радио в прямом эфире. Всё внутри Telegram, ничего не нужно устанавливать.",
+"add_group": "Добавить в группу",
+"open_app": "Открыть приложение",
+"trust": "20 языков, бесплатно",
+"feat_eye": "Возможности",
+"feat_h": "Всё в одном боте",
+"feat_sub": "От музыки до прямых эфиров, от игр до текстов песен — всё, что оживит вашу группу, в одном месте.",
+"f1": "Музыка в голосовом чате",
+"f1d": "Напишите название песни, и бот включит её в голосовом чате группы в высоком качестве. Очередь, перемешивание и повтор уже есть.",
+"f2": "Смотрите вместе",
+"f2d": "Фильмы, сериалы и клипы с друзьями синхронно: реакции, чат и голосовое общение.",
+"f3": "ТВ онлайн",
+"f3d": "Национальные каналы вашей страны в одно касание — смотрите вместе в комнате.",
+"f4": "Радио",
+"f4d": "Тысячи радиостанций со всего мира в прямом эфире, разделённые по жанрам.",
+"f5": "Тексты песен",
+"f5d": "Текст играющей песни бежит, как в караоке. Найдёт песню даже по строчке, которую вы помните.",
+"f6": "Игры и турнир",
+"f6d": "«Угадай песню», «Допой песню» и еженедельный турнир между группами.",
+"f7": "Карточки открытий",
+"f7d": "Свайп вправо — нравится, влево — дальше. Открывайте новые песни из чартов своей страны.",
+"f8": "20 языков",
+"f8d": "Какой язык выберет группа, на том и будут команды, меню и контент — с учётом страны.",
+"s1_eye": "Смотрите вместе",
+"s1_h": "Как на одном диване, даже на расстоянии",
+"s1_p": "Откройте видео и пригласите друзей. Все смотрят одну и ту же сцену в один момент.",
+"s1_t1": "Мгновенные реакции и живой чат",
+"s1_t2": "Голосовое общение в комнате",
+"s1_t3": "Одним касанием — в голосовой чат группы",
+"s2_eye": "Ваша музыка",
+"s2_h": "Чем больше слушаете, тем больше она ваша",
+"s2_p": "В профиле — время прослушивания, любимые артисты и заработанные значки.",
+"s2_t1": "Лайки и собственные плейлисты",
+"s2_t2": "Страницы артистов и популярные песни",
+"s2_t3": "Управление с экрана блокировки",
+"how_eye": "Как это работает",
+"how_h": "Начните за три шага",
+"st1": "Добавьте бота в группу",
+"st1d": "Нажмите «Добавить в группу», выберите группу и сделайте бота администратором.",
+"st2": "Начните голосовой чат",
+"st2d": "Откройте голосовой чат в группе — наш аккаунт-помощник подключится сам.",
+"st3": "Закажите песню",
+"st3d": "Напишите <code>/играть название песни</code> — и музыка зазвучит. Все команды: <code>/помощь</code>.",
+"lang_eye": "Языки",
+"lang_h": "Из любой точки мира — на родном языке",
+"lang_p": "Каждый язык переведён с заботой; музыка, ТВ и радио — из самой страны.",
+"band_h": "Оживите свою группу прямо сейчас",
+"band_p": "Бесплатно. Без настройки. Готово за минуту.",
+"community": "Канал сообщества",
+"contact": "Связаться",
+"owner": "Владелец"
+},
+"ar": {
+"nav_features": "المزايا",
+"nav_how": "كيف يعمل",
+"nav_langs": "اللغات",
+"open_tg": "افتح في تيليجرام",
+"pill_new": "جديد",
+"pill": "وصلت بطاقات الاكتشاف والملف الشخصي والبطولات",
+"h1a": "استمعوا معاً،",
+"h1b": "وشاهدوا معاً على تيليجرام.",
+"lead": "شغّل الأغاني في الدردشة الصوتية لمجموعتك، وشاهد الفيديو مع أصدقائك في الوقت نفسه، وافتح التلفزيون والراديو مباشرة. كل ذلك داخل تيليجرام ومن دون تثبيت أي شيء.",
+"add_group": "أضفه إلى مجموعتك",
+"open_app": "افتح التطبيق",
+"trust": "20 لغة، مجاناً",
+"feat_eye": "المزايا",
+"feat_h": "كل شيء في بوت واحد",
+"feat_sub": "من الموسيقى إلى البث المباشر، ومن الألعاب إلى كلمات الأغاني: كل ما يُحيي مجموعتك في مكان واحد.",
+"f1": "موسيقى في الدردشة الصوتية",
+"f1d": "اكتب اسم الأغنية ليشغّلها البوت في الدردشة الصوتية لمجموعتك بجودة عالية. قائمة الانتظار والخلط والتكرار جاهزة.",
+"f2": "شاهدوا معاً",
+"f2d": "شاهد الأفلام والمسلسلات والكليبات مع أصدقائك في اللحظة نفسها؛ أرسل تفاعلات ودردش وتحدث صوتياً.",
+"f3": "تلفزيون مباشر",
+"f3d": "افتح القنوات الوطنية لبلدك بلمسة واحدة وشاهدها معاً في غرفة.",
+"f4": "راديو",
+"f4d": "آلاف المحطات الإذاعية المباشرة من حول العالم مصنّفة حسب النوع.",
+"f5": "كلمات الأغاني",
+"f5d": "تتدفق كلمات الأغنية الجارية مثل الكاريوكي. ويجد الأغنية حتى من سطر تتذكره.",
+"f6": "ألعاب وبطولة",
+"f6d": "«خمّن الأغنية» و«أكمل الأغنية» وبطولة أسبوعية بين المجموعات.",
+"f7": "بطاقات الاكتشاف",
+"f7d": "اسحب يميناً للإعجاب ويساراً للتخطي. اكتشف أغاني جديدة من قوائم بلدك.",
+"f8": "20 لغة",
+"f8d": "أياً كانت اللغة التي تختارها مجموعتك، تأتي الأوامر والقوائم والمحتوى بتلك اللغة ووفق ذلك البلد.",
+"s1_eye": "شاهدوا معاً",
+"s1_h": "كأنكم على الأريكة نفسها مهما بعدت المسافات",
+"s1_p": "افتح فيديو وادعُ أصدقاءك. يشاهد الجميع المشهد نفسه في اللحظة نفسها.",
+"s1_t1": "تفاعلات فورية ودردشة مباشرة",
+"s1_t2": "محادثة صوتية في الغرفة",
+"s1_t3": "شغّله في الدردشة الصوتية للمجموعة بلمسة واحدة",
+"s2_eye": "موسيقاك",
+"s2_h": "كلما استمعت، صار أكثر خصوصية لك",
+"s2_p": "يعرض ملفك الشخصي وقت استماعك وفنانيك المفضلين والشارات التي ربحتها.",
+"s2_t1": "الإعجابات وقوائم التشغيل الخاصة بك",
+"s2_t2": "صفحات الفنانين والأغاني الرائجة",
+"s2_t3": "التحكم من شاشة القفل",
+"how_eye": "كيف يعمل",
+"how_h": "ابدأ في ثلاث خطوات",
+"st1": "أضف البوت إلى مجموعتك",
+"st1d": "اضغط «أضفه إلى مجموعتك» واختر مجموعتك واجعل البوت مشرفاً.",
+"st2": "ابدأ الدردشة الصوتية",
+"st2d": "افتح الدردشة الصوتية في مجموعتك؛ ينضم حسابنا المساعد تلقائياً.",
+"st3": "اطلب أغنيتك",
+"st3d": "اكتب <code>/تشغيل اسم الأغنية</code> لتبدأ الموسيقى. لجميع الأوامر: <code>/مساعدة</code>.",
+"lang_eye": "اللغات",
+"lang_h": "من كل مكان في العالم، بلغتك",
+"lang_p": "كل لغة مترجمة بعناية؛ والموسيقى والتلفزيون والراديو تأتي من البلد نفسه.",
+"band_h": "أحيِ مجموعتك الآن",
+"band_p": "مجاني. لا يحتاج إلى إعداد. جاهز في دقيقة.",
+"community": "قناة المجتمع",
+"contact": "تواصل معنا",
+"owner": "المالك"
+},
+"de": {
+"nav_features": "Funktionen",
+"nav_how": "So funktioniert's",
+"nav_langs": "Sprachen",
+"open_tg": "In Telegram öffnen",
+"pill_new": "Neu",
+"pill": "Entdecken-Karten, Profile und Turniere sind da",
+"h1a": "Gemeinsam hören,",
+"h1b": "gemeinsam schauen auf Telegram.",
+"lead": "Spiel Songs im Sprachchat deiner Gruppe, schau Videos zeitgleich mit Freunden, öffne Live-TV und Radio. Alles direkt in Telegram, ohne etwas zu installieren.",
+"add_group": "Zur Gruppe hinzufügen",
+"open_app": "App öffnen",
+"trust": "20 Sprachen, kostenlos",
+"feat_eye": "Funktionen",
+"feat_h": "Alles in einem Bot",
+"feat_sub": "Von Musik über Livestreams bis zu Spielen und Songtexten: alles, was deine Gruppe zum Leben erweckt, an einem Ort.",
+"f1": "Musik im Sprachchat",
+"f1d": "Gib einen Songnamen ein und der Bot spielt ihn in hoher Qualität im Sprachchat deiner Gruppe. Warteschlange, Zufall und Wiederholen inklusive.",
+"f2": "Gemeinsam schauen",
+"f2d": "Filme, Serien und Clips synchron mit Freunden: Reaktionen, Chat und Sprachgespräch.",
+"f3": "Live-TV",
+"f3d": "Die nationalen Sender deines Landes mit einem Tipp öffnen und gemeinsam im Raum schauen.",
+"f4": "Radio",
+"f4d": "Tausende Live-Radiosender aus aller Welt, nach Genres sortiert.",
+"f5": "Songtexte",
+"f5d": "Der Text des laufenden Songs läuft mit wie beim Karaoke. Er findet sogar Songs anhand einer Zeile, an die du dich erinnerst.",
+"f6": "Spiele und Turnier",
+"f6d": "Song raten, „Vervollständige den Songtext“ und ein wöchentliches Turnier zwischen Gruppen.",
+"f7": "Entdecken-Karten",
+"f7d": "Nach rechts wischen = Like, nach links = weiter. Entdecke neue Songs aus den Charts deines Landes.",
+"f8": "20 Sprachen",
+"f8d": "Welche Sprache deine Gruppe auch wählt: Befehle, Menüs und Inhalte passen sich Sprache und Land an.",
+"s1_eye": "Gemeinsam schauen",
+"s1_h": "Wie auf demselben Sofa, auch wenn ihr weit weg seid",
+"s1_p": "Öffne ein Video und lade deine Freunde ein. Alle sehen im selben Moment dieselbe Szene.",
+"s1_t1": "Sofortige Reaktionen und Live-Chat",
+"s1_t2": "Sprachgespräch im Raum",
+"s1_t3": "Mit einem Tipp im Sprachchat der Gruppe abspielen",
+"s2_eye": "Deine Musik",
+"s2_h": "Je mehr du hörst, desto persönlicher wird es",
+"s2_p": "Dein Profil zeigt deine Hörzeit, deine Lieblingskünstler und die Abzeichen, die du verdient hast.",
+"s2_t1": "Likes und eigene Playlists",
+"s2_t2": "Künstlerseiten und beliebte Songs",
+"s2_t3": "Steuerung vom Sperrbildschirm",
+"how_eye": "So funktioniert's",
+"how_h": "In drei Schritten loslegen",
+"st1": "Bot zur Gruppe hinzufügen",
+"st1d": "Tippe auf „Zur Gruppe hinzufügen“, wähle deine Gruppe und mach den Bot zum Admin.",
+"st2": "Sprachchat starten",
+"st2d": "Starte in deiner Gruppe einen Sprachchat; unser Assistenzkonto tritt automatisch bei.",
+"st3": "Song wünschen",
+"st3d": "Schreib <code>/abspielen Songname</code> und die Musik startet. Alle Befehle: <code>/hilfe</code>.",
+"lang_eye": "Sprachen",
+"lang_h": "Von überall auf der Welt, in deiner Sprache",
+"lang_p": "Jede Sprache ist sorgfältig übersetzt; Musik, TV und Radio kommen aus dem jeweiligen Land.",
+"band_h": "Erweck deine Gruppe jetzt zum Leben",
+"band_p": "Kostenlos. Keine Einrichtung nötig. In einer Minute startklar.",
+"community": "Community-Kanal",
+"contact": "Kontakt",
+"owner": "Inhaber"
+},
+"fr": {
+"nav_features": "Fonctionnalités",
+"nav_how": "Comment ça marche",
+"nav_langs": "Langues",
+"open_tg": "Ouvrir dans Telegram",
+"pill_new": "Nouveau",
+"pill": "Cartes découverte, profils et tournois sont arrivés",
+"h1a": "Écoutez ensemble,",
+"h1b": "regardez ensemble sur Telegram.",
+"lead": "Lancez des chansons dans le chat vocal de votre groupe, regardez des vidéos en même temps que vos amis, ouvrez la TV et la radio en direct. Le tout dans Telegram, sans rien installer.",
+"add_group": "Ajouter au groupe",
+"open_app": "Ouvrir l’app",
+"trust": "20 langues, gratuit",
+"feat_eye": "Fonctionnalités",
+"feat_h": "Tout dans un seul bot",
+"feat_sub": "De la musique au direct, des jeux aux paroles : tout ce qui anime votre groupe, au même endroit.",
+"f1": "Musique en chat vocal",
+"f1d": "Tapez le titre et le bot le joue en haute qualité dans le chat vocal du groupe. File d’attente, lecture aléatoire et répétition inclus.",
+"f2": "Regarder ensemble",
+"f2d": "Films, séries et clips en synchro avec vos amis : réactions, chat et discussion vocale.",
+"f3": "TV en direct",
+"f3d": "Ouvrez les chaînes nationales de votre pays d’un geste et regardez-les ensemble dans un salon.",
+"f4": "Radio",
+"f4d": "Des milliers de radios en direct du monde entier, classées par genre.",
+"f5": "Paroles",
+"f5d": "Les paroles du morceau défilent comme au karaoké. Il retrouve même une chanson à partir d’une ligne dont vous vous souvenez.",
+"f6": "Jeux et tournoi",
+"f6d": "Devine la chanson, « Complète les paroles » et un tournoi hebdomadaire entre groupes.",
+"f7": "Cartes découverte",
+"f7d": "Glissez à droite pour aimer, à gauche pour passer. Découvrez de nouveaux titres des classements de votre pays.",
+"f8": "20 langues",
+"f8d": "Quelle que soit la langue choisie par le groupe, commandes, menus et contenus suivent cette langue et ce pays.",
+"s1_eye": "Regarder ensemble",
+"s1_h": "Comme sur le même canapé, même à distance",
+"s1_p": "Ouvrez une vidéo et invitez vos amis. Tout le monde voit la même scène au même instant.",
+"s1_t1": "Réactions instantanées et chat en direct",
+"s1_t2": "Discussion vocale dans le salon",
+"s1_t3": "Lancez-la dans le chat vocal du groupe en un geste",
+"s2_eye": "Votre musique",
+"s2_h": "Plus vous écoutez, plus elle vous ressemble",
+"s2_p": "Votre profil affiche votre temps d’écoute, vos artistes préférés et les badges gagnés.",
+"s2_t1": "J’aime et vos propres playlists",
+"s2_t2": "Pages d’artistes et titres populaires",
+"s2_t3": "Contrôle depuis l’écran verrouillé",
+"how_eye": "Comment ça marche",
+"how_h": "Démarrez en trois étapes",
+"st1": "Ajoutez le bot au groupe",
+"st1d": "Appuyez sur « Ajouter au groupe », choisissez votre groupe et nommez le bot administrateur.",
+"st2": "Lancez un chat vocal",
+"st2d": "Ouvrez un chat vocal dans le groupe ; notre compte assistant le rejoint automatiquement.",
+"st3": "Demandez votre chanson",
+"st3d": "Écrivez <code>/jouer titre</code> et la musique démarre. Toutes les commandes : <code>/aide</code>.",
+"lang_eye": "Langues",
+"lang_h": "Partout dans le monde, dans votre langue",
+"lang_p": "Chaque langue est traduite avec soin ; musique, TV et radio viennent du pays lui-même.",
+"band_h": "Animez votre groupe dès maintenant",
+"band_p": "Gratuit. Aucune configuration. Prêt en une minute.",
+"community": "Chaîne de la communauté",
+"contact": "Contact",
+"owner": "Propriétaire"
+},
+"es": {
+"nav_features": "Funciones",
+"nav_how": "Cómo funciona",
+"nav_langs": "Idiomas",
+"open_tg": "Abrir en Telegram",
+"pill_new": "Nuevo",
+"pill": "Llegaron las tarjetas para descubrir, el perfil y los torneos",
+"h1a": "Escuchen juntos,",
+"h1b": "miren juntos en Telegram.",
+"lead": "Pon canciones en el chat de voz de tu grupo, mira videos con tus amigos al mismo tiempo, abre TV y radio en vivo. Todo dentro de Telegram, sin instalar nada.",
+"add_group": "Añadir al grupo",
+"open_app": "Abrir la app",
+"trust": "20 idiomas, gratis",
+"feat_eye": "Funciones",
+"feat_h": "Todo en un solo bot",
+"feat_sub": "De la música al directo, de los juegos a las letras: todo lo que da vida a tu grupo, en un solo lugar.",
+"f1": "Música en el chat de voz",
+"f1d": "Escribe el nombre de la canción y el bot la reproduce en alta calidad en el chat de voz del grupo. Cola, aleatorio y repetición incluidos.",
+"f2": "Ver juntos",
+"f2d": "Películas, series y clips sincronizados con tus amigos: reacciones, chat y conversación por voz.",
+"f3": "TV en vivo",
+"f3d": "Abre los canales nacionales de tu país con un toque y míralos juntos en una sala.",
+"f4": "Radio",
+"f4d": "Miles de emisoras en vivo de todo el mundo, ordenadas por género.",
+"f5": "Letras",
+"f5d": "La letra de la canción avanza como en un karaoke. Incluso encuentra una canción por un verso que recuerdes.",
+"f6": "Juegos y torneo",
+"f6d": "Adivina la canción, «Completa la letra» y un torneo semanal entre grupos.",
+"f7": "Tarjetas para descubrir",
+"f7d": "Desliza a la derecha para dar me gusta y a la izquierda para saltar. Descubre canciones nuevas de las listas de tu país.",
+"f8": "20 idiomas",
+"f8d": "Elija el idioma que elija tu grupo, los comandos, menús y contenidos siguen ese idioma y ese país.",
+"s1_eye": "Ver juntos",
+"s1_h": "Como en el mismo sofá, aunque estén lejos",
+"s1_p": "Abre un video e invita a tus amigos. Todos ven la misma escena en el mismo momento.",
+"s1_t1": "Reacciones instantáneas y chat en vivo",
+"s1_t2": "Conversación por voz en la sala",
+"s1_t3": "Reprodúcelo en el chat de voz del grupo con un toque",
+"s2_eye": "Tu música",
+"s2_h": "Cuanto más escuchas, más tuya es",
+"s2_p": "Tu perfil muestra tu tiempo de escucha, tus artistas favoritos y las insignias que has ganado.",
+"s2_t1": "Me gusta y tus propias listas",
+"s2_t2": "Páginas de artistas y canciones populares",
+"s2_t3": "Control desde la pantalla de bloqueo",
+"how_eye": "Cómo funciona",
+"how_h": "Empieza en tres pasos",
+"st1": "Añade el bot a tu grupo",
+"st1d": "Toca «Añadir al grupo», elige tu grupo y haz administrador al bot.",
+"st2": "Inicia un chat de voz",
+"st2d": "Abre un chat de voz en tu grupo; nuestra cuenta asistente se une automáticamente.",
+"st3": "Pide tu canción",
+"st3d": "Escribe <code>/reproducir nombre de la canción</code> y empieza la música. Todos los comandos: <code>/ayuda</code>.",
+"lang_eye": "Idiomas",
+"lang_h": "Desde cualquier parte del mundo, en tu idioma",
+"lang_p": "Cada idioma está traducido con cuidado; la música, la TV y la radio vienen del propio país.",
+"band_h": "Dale vida a tu grupo ahora",
+"band_p": "Gratis. Sin configuración. Listo en un minuto.",
+"community": "Canal de la comunidad",
+"contact": "Contacto",
+"owner": "Propietario"
+},
+"pt": {
+"nav_features": "Recursos",
+"nav_how": "Como funciona",
+"nav_langs": "Idiomas",
+"open_tg": "Abrir no Telegram",
+"pill_new": "Novo",
+"pill": "Chegaram as cartas de descoberta, o perfil e os torneios",
+"h1a": "Ouçam juntos,",
+"h1b": "assistam juntos no Telegram.",
+"lead": "Toque músicas no chat de voz do grupo, assista a vídeos com os amigos ao mesmo tempo, abra TV e rádio ao vivo. Tudo dentro do Telegram, sem instalar nada.",
+"add_group": "Adicionar ao grupo",
+"open_app": "Abrir o app",
+"trust": "20 idiomas, grátis",
+"feat_eye": "Recursos",
+"feat_h": "Tudo em um só bot",
+"feat_sub": "Da música ao ao vivo, dos jogos às letras: tudo o que anima o seu grupo, em um só lugar.",
+"f1": "Música no chat de voz",
+"f1d": "Digite o nome da música e o bot toca em alta qualidade no chat de voz do grupo. Fila, aleatório e repetir inclusos.",
+"f2": "Assistir juntos",
+"f2d": "Filmes, séries e clipes em sincronia com os amigos: reações, chat e conversa por voz.",
+"f3": "TV ao vivo",
+"f3d": "Abra os canais nacionais do seu país com um toque e assistam juntos em uma sala.",
+"f4": "Rádio",
+"f4d": "Milhares de rádios ao vivo do mundo todo, separadas por gênero.",
+"f5": "Letras",
+"f5d": "A letra da música rola como num karaokê. Encontra até a música a partir de um verso que você lembra.",
+"f6": "Jogos e torneio",
+"f6d": "Adivinhe a música, “Complete a letra” e um torneio semanal entre grupos.",
+"f7": "Cartas de descoberta",
+"f7d": "Deslize para a direita para curtir e para a esquerda para pular. Descubra músicas novas das paradas do seu país.",
+"f8": "20 idiomas",
+"f8d": "Seja qual for o idioma do grupo, comandos, menus e conteúdo seguem esse idioma e esse país.",
+"s1_eye": "Assistir juntos",
+"s1_h": "Como no mesmo sofá, mesmo à distância",
+"s1_p": "Abra um vídeo e convide os amigos. Todos veem a mesma cena no mesmo instante.",
+"s1_t1": "Reações instantâneas e chat ao vivo",
+"s1_t2": "Conversa por voz na sala",
+"s1_t3": "Toque no chat de voz do grupo com um toque",
+"s2_eye": "Sua música",
+"s2_h": "Quanto mais você ouve, mais é sua",
+"s2_p": "Seu perfil mostra o tempo ouvido, seus artistas favoritos e as medalhas conquistadas.",
+"s2_t1": "Curtidas e suas próprias playlists",
+"s2_t2": "Páginas de artistas e músicas populares",
+"s2_t3": "Controle pela tela de bloqueio",
+"how_eye": "Como funciona",
+"how_h": "Comece em três passos",
+"st1": "Adicione o bot ao grupo",
+"st1d": "Toque em “Adicionar ao grupo”, escolha o grupo e torne o bot administrador.",
+"st2": "Inicie o chat de voz",
+"st2d": "Abra um chat de voz no grupo; nossa conta assistente entra sozinha.",
+"st3": "Peça sua música",
+"st3d": "Escreva <code>/tocar nome da música</code> e a música começa. Todos os comandos: <code>/ajuda</code>.",
+"lang_eye": "Idiomas",
+"lang_h": "De qualquer lugar do mundo, no seu idioma",
+"lang_p": "Cada idioma foi traduzido com cuidado; música, TV e rádio vêm do próprio país.",
+"band_h": "Anime o seu grupo agora",
+"band_p": "Grátis. Sem configuração. Pronto em um minuto.",
+"community": "Canal da comunidade",
+"contact": "Contato",
+"owner": "Dono"
+},
+"it": {
+"nav_features": "Funzioni",
+"nav_how": "Come funziona",
+"nav_langs": "Lingue",
+"open_tg": "Apri in Telegram",
+"pill_new": "Novità",
+"pill": "Sono arrivate schede scoperta, profilo e tornei",
+"h1a": "Ascoltate insieme,",
+"h1b": "guardate insieme su Telegram.",
+"lead": "Riproduci brani nella chat vocale del gruppo, guarda video con gli amici nello stesso momento, apri TV e radio in diretta. Tutto dentro Telegram, senza installare nulla.",
+"add_group": "Aggiungi al gruppo",
+"open_app": "Apri l’app",
+"trust": "20 lingue, gratis",
+"feat_eye": "Funzioni",
+"feat_h": "Tutto in un solo bot",
+"feat_sub": "Dalla musica alle dirette, dai giochi ai testi: tutto ciò che anima il tuo gruppo, in un unico posto.",
+"f1": "Musica in chat vocale",
+"f1d": "Scrivi il titolo e il bot lo riproduce in alta qualità nella chat vocale del gruppo. Coda, casuale e ripeti inclusi.",
+"f2": "Guardare insieme",
+"f2d": "Film, serie e clip in sincronia con gli amici: reazioni, chat e conversazione vocale.",
+"f3": "TV in diretta",
+"f3d": "Apri i canali nazionali del tuo paese con un tocco e guardali insieme in una stanza.",
+"f4": "Radio",
+"f4d": "Migliaia di radio in diretta da tutto il mondo, divise per genere.",
+"f5": "Testi",
+"f5d": "Il testo del brano scorre come al karaoke. Trova perfino una canzone da un verso che ricordi.",
+"f6": "Giochi e torneo",
+"f6d": "Indovina la canzone, «Completa il testo» e un torneo settimanale tra gruppi.",
+"f7": "Schede scoperta",
+"f7d": "Scorri a destra per il mi piace, a sinistra per saltare. Scopri brani nuovi dalle classifiche del tuo paese.",
+"f8": "20 lingue",
+"f8d": "Qualunque lingua scelga il gruppo, comandi, menu e contenuti seguono quella lingua e quel paese.",
+"s1_eye": "Guardare insieme",
+"s1_h": "Come sullo stesso divano, anche da lontano",
+"s1_p": "Apri un video e invita i tuoi amici. Tutti vedono la stessa scena nello stesso istante.",
+"s1_t1": "Reazioni istantanee e chat dal vivo",
+"s1_t2": "Conversazione vocale nella stanza",
+"s1_t3": "Riproduci nella chat vocale del gruppo con un tocco",
+"s2_eye": "La tua musica",
+"s2_h": "Più ascolti, più diventa tua",
+"s2_p": "Il profilo mostra il tempo di ascolto, gli artisti preferiti e i badge che hai ottenuto.",
+"s2_t1": "Mi piace e playlist personali",
+"s2_t2": "Pagine degli artisti e brani popolari",
+"s2_t3": "Controlli dalla schermata di blocco",
+"how_eye": "Come funziona",
+"how_h": "Inizia in tre passi",
+"st1": "Aggiungi il bot al gruppo",
+"st1d": "Tocca «Aggiungi al gruppo», scegli il gruppo e rendi il bot amministratore.",
+"st2": "Avvia la chat vocale",
+"st2d": "Apri una chat vocale nel gruppo; il nostro account assistente entra da solo.",
+"st3": "Richiedi il tuo brano",
+"st3d": "Scrivi <code>/riproduci titolo</code> e parte la musica. Tutti i comandi: <code>/aiuto</code>.",
+"lang_eye": "Lingue",
+"lang_h": "Da ogni parte del mondo, nella tua lingua",
+"lang_p": "Ogni lingua è tradotta con cura; musica, TV e radio arrivano dal paese stesso.",
+"band_h": "Anima il tuo gruppo adesso",
+"band_p": "Gratis. Nessuna configurazione. Pronto in un minuto.",
+"community": "Canale della community",
+"contact": "Contatti",
+"owner": "Proprietario"
+},
+"fa": {
+"nav_features": "امکانات",
+"nav_how": "چطور کار می‌کند",
+"nav_langs": "زبان‌ها",
+"open_tg": "باز کردن در تلگرام",
+"pill_new": "جدید",
+"pill": "کارت‌های کشف، پروفایل و مسابقه‌ها آمدند",
+"h1a": "با هم گوش بدهید،",
+"h1b": "با هم تماشا کنید در تلگرام.",
+"lead": "در چت صوتی گروهت آهنگ پخش کن، همزمان با دوستانت ویدیو ببین، تلویزیون و رادیوی زنده باز کن. همه داخل تلگرام، بدون نصب هیچ چیز.",
+"add_group": "افزودن به گروه",
+"open_app": "باز کردن برنامه",
+"trust": "۲۰ زبان، رایگان",
+"feat_eye": "امکانات",
+"feat_h": "همه چیز در یک ربات",
+"feat_sub": "از موسیقی تا پخش زنده، از بازی تا متن آهنگ: هر چیزی که گروهت را زنده می‌کند، در یک جا.",
+"f1": "موسیقی در چت صوتی",
+"f1d": "نام آهنگ را بنویس تا ربات آن را با کیفیت بالا در چت صوتی گروه پخش کند. صف، پخش تصادفی و تکرار آماده است.",
+"f2": "با هم تماشا کنید",
+"f2d": "فیلم، سریال و کلیپ را همزمان با دوستانت ببین؛ واکنش بفرست، چت کن و صوتی صحبت کن.",
+"f3": "تلویزیون زنده",
+"f3d": "شبکه‌های ملی کشورت را با یک لمس باز کن و در اتاق با هم ببینید.",
+"f4": "رادیو",
+"f4d": "هزاران ایستگاه رادیویی زنده از سراسر جهان، دسته‌بندی‌شده بر اساس سبک.",
+"f5": "متن آهنگ",
+"f5d": "متن آهنگ در حال پخش مثل کارائوکه جلو می‌رود. حتی آهنگ را از یک خطی که یادت مانده پیدا می‌کند.",
+"f6": "بازی‌ها و مسابقه",
+"f6d": "حدس آهنگ، «ادامه آهنگ را بگو» و مسابقه هفتگی بین گروه‌ها.",
+"f7": "کارت‌های کشف",
+"f7d": "به راست بکش تا بپسندی، به چپ تا رد شوی. آهنگ‌های تازه را از فهرست‌های کشورت کشف کن.",
+"f8": "۲۰ زبان",
+"f8d": "گروهت هر زبانی انتخاب کند، فرمان‌ها، منوها و محتوا به همان زبان و مطابق همان کشور است.",
+"s1_eye": "با هم تماشا کنید",
+"s1_h": "انگار روی یک مبل نشسته‌اید، حتی از راه دور",
+"s1_p": "یک ویدیو باز کن و دوستانت را دعوت کن. همه همان صحنه را در همان لحظه می‌بینند.",
+"s1_t1": "واکنش‌های فوری و چت زنده",
+"s1_t2": "گفتگوی صوتی در اتاق",
+"s1_t3": "با یک لمس در چت صوتی گروه پخش کن",
+"s2_eye": "موسیقی تو",
+"s2_h": "هر چه بیشتر گوش بدهی، بیشتر مال تو می‌شود",
+"s2_p": "پروفایلت زمان شنیدن، هنرمندان محبوبت و نشان‌هایی را که گرفته‌ای نشان می‌دهد.",
+"s2_t1": "پسندها و فهرست‌های پخش خودت",
+"s2_t2": "صفحه هنرمندان و آهنگ‌های محبوب",
+"s2_t3": "کنترل از صفحه قفل",
+"how_eye": "چطور کار می‌کند",
+"how_h": "در سه قدم شروع کن",
+"st1": "ربات را به گروهت اضافه کن",
+"st1d": "روی «افزودن به گروه» بزن، گروهت را انتخاب کن و ربات را مدیر کن.",
+"st2": "چت صوتی را شروع کن",
+"st2d": "در گروهت چت صوتی باز کن؛ حساب دستیار ما خودکار وارد می‌شود.",
+"st3": "آهنگت را درخواست کن",
+"st3d": "بنویس <code>/پخش نام آهنگ</code> تا موسیقی شروع شود. همه فرمان‌ها: <code>/راهنما</code>.",
+"lang_eye": "زبان‌ها",
+"lang_h": "از هر جای دنیا، به زبان خودت",
+"lang_p": "هر زبان با دقت ترجمه شده؛ موسیقی، تلویزیون و رادیو از خود همان کشور می‌آیند.",
+"band_h": "همین حالا گروهت را زنده کن",
+"band_p": "رایگان. بدون نیاز به راه‌اندازی. در یک دقیقه آماده است.",
+"community": "کانال جامعه",
+"contact": "تماس",
+"owner": "مالک"
+},
+"uk": {
+"nav_features": "Можливості",
+"nav_how": "Як це працює",
+"nav_langs": "Мови",
+"open_tg": "Відкрити в Telegram",
+"pill_new": "Нове",
+"pill": "Картки відкриттів, профіль і турніри вже тут",
+"h1a": "Слухайте разом,",
+"h1b": "дивіться разом у Telegram.",
+"lead": "Вмикайте пісні в голосовому чаті групи, дивіться відео з друзями одночасно, відкривайте ТБ і радіо наживо. Усе всередині Telegram, нічого не треба встановлювати.",
+"add_group": "Додати в групу",
+"open_app": "Відкрити застосунок",
+"trust": "20 мов, безкоштовно",
+"feat_eye": "Можливості",
+"feat_h": "Усе в одному боті",
+"feat_sub": "Від музики до прямих ефірів, від ігор до текстів пісень — усе, що оживить вашу групу, в одному місці.",
+"f1": "Музика в голосовому чаті",
+"f1d": "Напишіть назву пісні — бот увімкне її у високій якості в голосовому чаті групи. Черга, перемішування й повтор уже є.",
+"f2": "Дивіться разом",
+"f2d": "Фільми, серіали й кліпи з друзями синхронно: реакції, чат і голосове спілкування.",
+"f3": "ТБ наживо",
+"f3d": "Національні канали вашої країни одним дотиком — дивіться разом у кімнаті.",
+"f4": "Радіо",
+"f4d": "Тисячі радіостанцій з усього світу наживо, розподілені за жанрами.",
+"f5": "Тексти пісень",
+"f5d": "Текст пісні біжить, як у караоке. Знайде пісню навіть за рядком, який ви пам’ятаєте.",
+"f6": "Ігри й турнір",
+"f6d": "«Вгадай пісню», «Доспівай пісню» і щотижневий турнір між групами.",
+"f7": "Картки відкриттів",
+"f7d": "Свайп праворуч — подобається, ліворуч — далі. Відкривайте нові пісні з чартів своєї країни.",
+"f8": "20 мов",
+"f8d": "Яку мову обере група, такою й будуть команди, меню й контент — з урахуванням країни.",
+"s1_eye": "Дивіться разом",
+"s1_h": "Наче на одному дивані, навіть на відстані",
+"s1_p": "Відкрийте відео й запросіть друзів. Усі бачать ту саму сцену в ту саму мить.",
+"s1_t1": "Миттєві реакції та живий чат",
+"s1_t2": "Голосове спілкування в кімнаті",
+"s1_t3": "Одним дотиком — у голосовий чат групи",
+"s2_eye": "Ваша музика",
+"s2_h": "Що більше слухаєте, то більше вона ваша",
+"s2_p": "У профілі — час прослуховування, улюблені артисти й зароблені значки.",
+"s2_t1": "Вподобання та власні плейлисти",
+"s2_t2": "Сторінки артистів і популярні пісні",
+"s2_t3": "Керування з екрана блокування",
+"how_eye": "Як це працює",
+"how_h": "Почніть за три кроки",
+"st1": "Додайте бота в групу",
+"st1d": "Натисніть «Додати в групу», оберіть групу й зробіть бота адміністратором.",
+"st2": "Почніть голосовий чат",
+"st2d": "Відкрийте голосовий чат у групі — наш акаунт-помічник приєднається сам.",
+"st3": "Замовте пісню",
+"st3d": "Напишіть <code>/грати назва пісні</code> — і музика заграє. Усі команди: <code>/допомога</code>.",
+"lang_eye": "Мови",
+"lang_h": "З будь-якої точки світу — рідною мовою",
+"lang_p": "Кожну мову перекладено дбайливо; музика, ТБ і радіо — із самої країни.",
+"band_h": "Оживіть свою групу просто зараз",
+"band_p": "Безкоштовно. Без налаштувань. Готово за хвилину.",
+"community": "Канал спільноти",
+"contact": "Зв’язатися",
+"owner": "Власник"
+},
+"id": {
+"nav_features": "Fitur",
+"nav_how": "Cara kerja",
+"nav_langs": "Bahasa",
+"open_tg": "Buka di Telegram",
+"pill_new": "Baru",
+"pill": "Kartu jelajah, profil, dan turnamen sudah hadir",
+"h1a": "Dengarkan bersama,",
+"h1b": "tonton bersama di Telegram.",
+"lead": "Putar lagu di obrolan suara grupmu, tonton video bersama teman di waktu yang sama, buka TV dan radio langsung. Semuanya di dalam Telegram, tanpa instal apa pun.",
+"add_group": "Tambahkan ke Grup",
+"open_app": "Buka Aplikasi",
+"trust": "20 bahasa, gratis",
+"feat_eye": "Fitur",
+"feat_h": "Semua dalam satu bot",
+"feat_sub": "Dari musik hingga siaran langsung, dari game hingga lirik: semua yang menghidupkan grupmu, di satu tempat.",
+"f1": "Musik di obrolan suara",
+"f1d": "Ketik judul lagu dan bot memutarnya dengan kualitas tinggi di obrolan suara grup. Antrean, acak, dan ulang tersedia.",
+"f2": "Tonton bersama",
+"f2d": "Film, serial, dan klip bersama teman secara serentak: reaksi, obrolan, dan bicara lewat suara.",
+"f3": "TV langsung",
+"f3d": "Buka saluran nasional negaramu dengan sekali ketuk dan tonton bersama di ruang.",
+"f4": "Radio",
+"f4d": "Ribuan radio langsung dari seluruh dunia, dikelompokkan per genre.",
+"f5": "Lirik",
+"f5d": "Lirik lagu yang diputar berjalan seperti karaoke. Bahkan menemukan lagu dari sebaris lirik yang kamu ingat.",
+"f6": "Game dan turnamen",
+"f6d": "Tebak lagu, “Lanjutkan lirik”, dan turnamen mingguan antargrup.",
+"f7": "Kartu jelajah",
+"f7d": "Geser kanan untuk suka, kiri untuk lewati. Temukan lagu baru dari tangga lagu negaramu.",
+"f8": "20 bahasa",
+"f8d": "Apa pun bahasa yang dipilih grupmu, perintah, menu, dan konten mengikuti bahasa dan negara itu.",
+"s1_eye": "Tonton bersama",
+"s1_h": "Seperti duduk di sofa yang sama, meski berjauhan",
+"s1_p": "Buka video dan undang temanmu. Semua menonton adegan yang sama di saat yang sama.",
+"s1_t1": "Reaksi instan dan obrolan langsung",
+"s1_t2": "Bicara lewat suara di ruang",
+"s1_t3": "Putar di obrolan suara grup dengan sekali ketuk",
+"s2_eye": "Musikmu",
+"s2_h": "Makin sering didengar, makin terasa milikmu",
+"s2_p": "Profilmu menampilkan waktu dengar, artis favorit, dan lencana yang kamu dapatkan.",
+"s2_t1": "Suka dan playlist milikmu sendiri",
+"s2_t2": "Halaman artis dan lagu populer",
+"s2_t3": "Kontrol dari layar kunci",
+"how_eye": "Cara kerja",
+"how_h": "Mulai dalam tiga langkah",
+"st1": "Tambahkan bot ke grupmu",
+"st1d": "Ketuk “Tambahkan ke Grup”, pilih grupmu, dan jadikan bot sebagai admin.",
+"st2": "Mulai obrolan suara",
+"st2d": "Buka obrolan suara di grupmu; akun asisten kami bergabung otomatis.",
+"st3": "Minta lagumu",
+"st3d": "Ketik <code>/putar judul lagu</code> dan musik pun dimulai. Semua perintah: <code>/bantuan</code>.",
+"lang_eye": "Bahasa",
+"lang_h": "Dari mana pun di dunia, dalam bahasamu sendiri",
+"lang_p": "Setiap bahasa diterjemahkan dengan cermat; musik, TV, dan radio berasal dari negara itu sendiri.",
+"band_h": "Hidupkan grupmu sekarang",
+"band_p": "Gratis. Tanpa pengaturan. Siap dalam satu menit.",
+"community": "Kanal komunitas",
+"contact": "Kontak",
+"owner": "Pemilik"
+},
+"hi": {
+"nav_features": "फ़ीचर",
+"nav_how": "कैसे काम करता है",
+"nav_langs": "भाषाएँ",
+"open_tg": "Telegram में खोलें",
+"pill_new": "नया",
+"pill": "डिस्कवर कार्ड, प्रोफ़ाइल और टूर्नामेंट आ गए",
+"h1a": "साथ सुनें,",
+"h1b": "साथ देखें Telegram पर।",
+"lead": "अपने ग्रुप की वॉइस चैट में गाने चलाएँ, दोस्तों के साथ एक ही समय पर वीडियो देखें, लाइव टीवी और रेडियो खोलें। सब कुछ Telegram के अंदर, कुछ भी इंस्टॉल किए बिना।",
+"add_group": "ग्रुप में जोड़ें",
+"open_app": "ऐप खोलें",
+"trust": "20 भाषाएँ, मुफ़्त",
+"feat_eye": "फ़ीचर",
+"feat_h": "एक ही बॉट में सब कुछ",
+"feat_sub": "संगीत से लाइव प्रसारण तक, गेम से गीतों तक: आपके ग्रुप में जान डालने वाली हर चीज़ एक जगह।",
+"f1": "वॉइस चैट में संगीत",
+"f1d": "गाने का नाम लिखें और बॉट उसे ग्रुप की वॉइस चैट में हाई क्वालिटी में चलाएगा। कतार, शफ़ल और रिपीट शामिल हैं।",
+"f2": "साथ देखें",
+"f2d": "फ़िल्में, सीरीज़ और क्लिप दोस्तों के साथ एक साथ देखें; रिएक्शन भेजें, चैट करें और आवाज़ में बात करें।",
+"f3": "लाइव टीवी",
+"f3d": "अपने देश के राष्ट्रीय चैनल एक टैप में खोलें और रूम में साथ देखें।",
+"f4": "रेडियो",
+"f4d": "दुनिया भर के हज़ारों लाइव रेडियो स्टेशन, शैली के अनुसार।",
+"f5": "गाने के बोल",
+"f5d": "चल रहे गाने के बोल कराओके की तरह चलते हैं। याद रही एक पंक्ति से भी गाना ढूँढ लेता है।",
+"f6": "गेम और टूर्नामेंट",
+"f6d": "गाना पहचानो, “गीत पूरा करो” और ग्रुपों के बीच साप्ताहिक टूर्नामेंट।",
+"f7": "डिस्कवर कार्ड",
+"f7d": "पसंद के लिए दाएँ स्वाइप, आगे बढ़ने के लिए बाएँ। अपने देश के चार्ट से नए गाने खोजें।",
+"f8": "20 भाषाएँ",
+"f8d": "आपका ग्रुप जो भी भाषा चुने, कमांड, मेन्यू और सामग्री उसी भाषा और देश के अनुसार होते हैं।",
+"s1_eye": "साथ देखें",
+"s1_h": "दूर होकर भी, जैसे एक ही सोफ़े पर",
+"s1_p": "एक वीडियो खोलें और दोस्तों को बुलाएँ। सब एक ही पल में एक ही दृश्य देखते हैं।",
+"s1_t1": "तुरंत रिएक्शन और लाइव चैट",
+"s1_t2": "रूम में आवाज़ में बातचीत",
+"s1_t3": "एक टैप में ग्रुप की वॉइस चैट में चलाएँ",
+"s2_eye": "आपका संगीत",
+"s2_h": "जितना सुनेंगे, उतना आपका बनता जाएगा",
+"s2_p": "आपकी प्रोफ़ाइल में सुनने का समय, पसंदीदा कलाकार और कमाए गए बैज दिखते हैं।",
+"s2_t1": "पसंद और आपकी अपनी प्लेलिस्ट",
+"s2_t2": "कलाकार पेज और लोकप्रिय गाने",
+"s2_t3": "लॉक स्क्रीन से कंट्रोल",
+"how_eye": "कैसे काम करता है",
+"how_h": "तीन कदम में शुरू करें",
+"st1": "बॉट को अपने ग्रुप में जोड़ें",
+"st1d": "“ग्रुप में जोड़ें” पर टैप करें, अपना ग्रुप चुनें और बॉट को एडमिन बनाएँ।",
+"st2": "वॉइस चैट शुरू करें",
+"st2d": "ग्रुप में वॉइस चैट खोलें; हमारा असिस्टेंट अकाउंट अपने आप जुड़ जाता है।",
+"st3": "अपना गाना माँगें",
+"st3d": "<code>/चलाओ गाने का नाम</code> लिखें और संगीत शुरू। सभी कमांड: <code>/मदद</code>।",
+"lang_eye": "भाषाएँ",
+"lang_h": "दुनिया में कहीं से भी, अपनी भाषा में",
+"lang_p": "हर भाषा का अनुवाद ध्यान से किया गया है; संगीत, टीवी और रेडियो उसी देश से आते हैं।",
+"band_h": "अपने ग्रुप में अभी जान डालें",
+"band_p": "मुफ़्त। कोई सेटअप नहीं। एक मिनट में तैयार।",
+"community": "कम्युनिटी चैनल",
+"contact": "संपर्क",
+"owner": "मालिक"
+},
+"ku": {
+"nav_features": "Taybetmendî",
+"nav_how": "Çawa dixebite",
+"nav_langs": "Ziman",
+"open_tg": "Di Telegramê de veke",
+"pill_new": "Nû",
+"pill": "Kartên vedîtinê, profîl û tûrnuva hatin",
+"h1a": "Bi hev re guhdar bikin,",
+"h1b": "bi hev re temaşe bikin li Telegramê.",
+"lead": "Di sohbeta dengî ya koma xwe de stranan lê bide, bi hevalên xwe re di heman demê de vîdyoyan temaşe bike, TV û radyoya zindî veke. Hemû di nav Telegramê de, bêyî ku tiştekî daxî.",
+"add_group": "Li komê zêde bike",
+"open_app": "Sepanê veke",
+"trust": "20 ziman, belaş",
+"feat_eye": "Taybetmendî",
+"feat_h": "Her tişt di yek botê de",
+"feat_sub": "Ji muzîkê heta weşana zindî, ji lîstikan heta gotinên stranan: her tiştê ku koma te zindî dike, li yek cihî.",
+"f1": "Muzîk di sohbeta dengî de",
+"f1d": "Navê stranê binivîse, bot wê bi kalîteya bilind di sohbeta dengî ya komê de lê dide. Rêz, tevlihev û dubare amade ne.",
+"f2": "Bi hev re temaşe bikin",
+"f2d": "Fîlm, rêzefîlm û klîpan bi hevalan re di heman demê de temaşe bike; bertek bişîne, sohbet bike û bi deng biaxive.",
+"f3": "TV ya zindî",
+"f3d": "Kanalên neteweyî yên welatê xwe bi yek destlêdanê veke û di odeyê de bi hev re temaşe bikin.",
+"f4": "Radyo",
+"f4d": "Bi hezaran radyoyên zindî ji hemû cîhanê, li gorî cureyan rêzkirî.",
+"f5": "Gotinên stranan",
+"f5d": "Gotinên strana ku lê dide wek karaokeyê diherikin. Stranê ji rêzeke ku te bîr kiriye jî dibîne.",
+"f6": "Lîstik û tûrnuva",
+"f6d": "Stranê bibîne, “Stranê temam bike” û tûrnuvaya heftane ya navbera koman.",
+"f7": "Kartên vedîtinê",
+"f7d": "Ber bi rastê bikişîne bo ecibandinê, ber bi çepê bo derbasbûnê. Ji lîsteyên welatê xwe stranên nû kifş bike.",
+"f8": "20 ziman",
+"f8d": "Koma te kîjan zimanî hilbijêre, ferman, menû û naverok bi wî zimanî û li gorî wî welatî ne.",
+"s1_eye": "Bi hev re temaşe bikin",
+"s1_h": "Mîna ku li ser heman qenepeyê bin, her çend dûr bin jî",
+"s1_p": "Vîdyoyekê veke û hevalên xwe vexwîne. Herkes di heman kêliyê de heman dîmenê dibîne.",
+"s1_t1": "Bertekên tavilê û sohbeta zindî",
+"s1_t2": "Axaftina dengî di odeyê de",
+"s1_t3": "Bi yek destlêdanê di sohbeta dengî ya komê de lê bide",
+"s2_eye": "Muzîka te",
+"s2_h": "Çiqas guhdar bikî, ewqas dibe ya te",
+"s2_p": "Profîla te dema guhdariyê, hunermendên te yên hezkirî û nîşanên ku te qezenc kirine nîşan dide.",
+"s2_t1": "Ecibandin û lîsteyên te yên taybet",
+"s2_t2": "Rûpelên hunermendan û stranên populer",
+"s2_t3": "Kontrol ji ekrana kilîtkirî",
+"how_eye": "Çawa dixebite",
+"how_h": "Bi sê gavan dest pê bike",
+"st1": "Botê li koma xwe zêde bike",
+"st1d": "Bitikîne ser “Li komê zêde bike”, koma xwe hilbijêre û botê bike rêveber.",
+"st2": "Sohbeta dengî dest pê bike",
+"st2d": "Di koma xwe de sohbeta dengî veke; hesabê me yê alîkar bixweber tê.",
+"st3": "Strana xwe bixwaze",
+"st3d": "<code>/lede navê stranê</code> binivîse û muzîk dest pê dike. Hemû ferman: <code>/alikari</code>.",
+"lang_eye": "Ziman",
+"lang_h": "Ji her derê cîhanê, bi zimanê xwe",
+"lang_p": "Her ziman bi baldarî hatiye wergerandin; muzîk, TV û radyo ji wî welatî bi xwe tên.",
+"band_h": "Niha koma xwe zindî bike",
+"band_p": "Belaş. Sazkirin nayê xwestin. Di deqeyekê de amade ye.",
+"community": "Kanala civakê",
+"contact": "Têkilî",
+"owner": "Xwedî"
+},
+"el": {
+"nav_features": "Λειτουργίες",
+"nav_how": "Πώς λειτουργεί",
+"nav_langs": "Γλώσσες",
+"open_tg": "Άνοιγμα στο Telegram",
+"pill_new": "Νέο",
+"pill": "Ήρθαν οι κάρτες ανακάλυψης, το προφίλ και τα τουρνουά",
+"h1a": "Ακούστε μαζί,",
+"h1b": "δείτε μαζί στο Telegram.",
+"lead": "Παίξε τραγούδια στη φωνητική συνομιλία της ομάδας σου, δες βίντεο ταυτόχρονα με φίλους, άνοιξε ζωντανή TV και ραδιόφωνο. Όλα μέσα στο Telegram, χωρίς εγκατάσταση.",
+"add_group": "Προσθήκη σε ομάδα",
+"open_app": "Άνοιγμα εφαρμογής",
+"trust": "20 γλώσσες, δωρεάν",
+"feat_eye": "Λειτουργίες",
+"feat_h": "Τα πάντα σε ένα bot",
+"feat_sub": "Από μουσική μέχρι ζωντανές μεταδόσεις, από παιχνίδια μέχρι στίχους: ό,τι ζωντανεύει την ομάδα σου, σε ένα σημείο.",
+"f1": "Μουσική στη φωνητική συνομιλία",
+"f1d": "Γράψε τον τίτλο και το bot τον παίζει σε υψηλή ποιότητα στη φωνητική συνομιλία της ομάδας. Ουρά, τυχαία σειρά και επανάληψη έτοιμα.",
+"f2": "Δείτε μαζί",
+"f2d": "Ταινίες, σειρές και κλιπ συγχρονισμένα με φίλους: αντιδράσεις, συνομιλία και φωνητική κουβέντα.",
+"f3": "Ζωντανή TV",
+"f3d": "Άνοιξε τα εθνικά κανάλια της χώρας σου με ένα άγγιγμα και δείτε τα μαζί σε ένα δωμάτιο.",
+"f4": "Ραδιόφωνο",
+"f4d": "Χιλιάδες ζωντανοί σταθμοί από όλο τον κόσμο, ανά είδος.",
+"f5": "Στίχοι",
+"f5d": "Οι στίχοι του τραγουδιού κυλούν σαν καραόκε. Βρίσκει ακόμη και τραγούδι από έναν στίχο που θυμάσαι.",
+"f6": "Παιχνίδια και τουρνουά",
+"f6d": "Μάντεψε το τραγούδι, «Συμπλήρωσε τους στίχους» και εβδομαδιαίο τουρνουά μεταξύ ομάδων.",
+"f7": "Κάρτες ανακάλυψης",
+"f7d": "Σύρε δεξιά για like, αριστερά για παράλειψη. Ανακάλυψε νέα τραγούδια από τα charts της χώρας σου.",
+"f8": "20 γλώσσες",
+"f8d": "Όποια γλώσσα κι αν διαλέξει η ομάδα, εντολές, μενού και περιεχόμενο ακολουθούν τη γλώσσα και τη χώρα.",
+"s1_eye": "Δείτε μαζί",
+"s1_h": "Σαν στον ίδιο καναπέ, ακόμη κι από μακριά",
+"s1_p": "Άνοιξε ένα βίντεο και κάλεσε τους φίλους σου. Όλοι βλέπουν την ίδια σκηνή την ίδια στιγμή.",
+"s1_t1": "Άμεσες αντιδράσεις και ζωντανή συνομιλία",
+"s1_t2": "Φωνητική κουβέντα στο δωμάτιο",
+"s1_t3": "Παίξ’ το στη φωνητική συνομιλία της ομάδας με ένα άγγιγμα",
+"s2_eye": "Η μουσική σου",
+"s2_h": "Όσο ακούς, τόσο γίνεται πιο δική σου",
+"s2_p": "Το προφίλ σου δείχνει χρόνο ακρόασης, αγαπημένους καλλιτέχνες και τα σήματα που κέρδισες.",
+"s2_t1": "Likes και δικές σου λίστες",
+"s2_t2": "Σελίδες καλλιτεχνών και δημοφιλή τραγούδια",
+"s2_t3": "Έλεγχος από την οθόνη κλειδώματος",
+"how_eye": "Πώς λειτουργεί",
+"how_h": "Ξεκίνα σε τρία βήματα",
+"st1": "Πρόσθεσε το bot στην ομάδα",
+"st1d": "Πάτα «Προσθήκη σε ομάδα», διάλεξε την ομάδα σου και κάνε το bot διαχειριστή.",
+"st2": "Ξεκίνα φωνητική συνομιλία",
+"st2d": "Άνοιξε φωνητική συνομιλία στην ομάδα· ο βοηθητικός μας λογαριασμός μπαίνει αυτόματα.",
+"st3": "Ζήτα το τραγούδι σου",
+"st3d": "Γράψε <code>/παίξε τίτλος</code> και η μουσική ξεκινά. Όλες οι εντολές: <code>/βοήθεια</code>.",
+"lang_eye": "Γλώσσες",
+"lang_h": "Από κάθε γωνιά του κόσμου, στη γλώσσα σου",
+"lang_p": "Κάθε γλώσσα έχει μεταφραστεί με προσοχή· μουσική, TV και ραδιόφωνο έρχονται από την ίδια τη χώρα.",
+"band_h": "Ζωντάνεψε την ομάδα σου τώρα",
+"band_p": "Δωρεάν. Χωρίς ρυθμίσεις. Έτοιμο σε ένα λεπτό.",
+"community": "Κανάλι κοινότητας",
+"contact": "Επικοινωνία",
+"owner": "Ιδιοκτήτης"
+},
+"sk": {
+"nav_features": "Funkcie",
+"nav_how": "Ako to funguje",
+"nav_langs": "Jazyky",
+"open_tg": "Otvoriť v Telegrame",
+"pill_new": "Nové",
+"pill": "Prišli objavné karty, profil a turnaje",
+"h1a": "Počúvajte spolu,",
+"h1b": "pozerajte spolu na Telegrame.",
+"lead": "Púšťaj piesne v hlasovom chate skupiny, pozeraj videá s priateľmi v rovnakom čase, otvor živú TV a rádio. Všetko priamo v Telegrame, bez inštalácie.",
+"add_group": "Pridať do skupiny",
+"open_app": "Otvoriť aplikáciu",
+"trust": "20 jazykov, zadarmo",
+"feat_eye": "Funkcie",
+"feat_h": "Všetko v jednom bote",
+"feat_sub": "Od hudby po živé vysielanie, od hier po texty piesní: všetko, čo oživí tvoju skupinu, na jednom mieste.",
+"f1": "Hudba v hlasovom chate",
+"f1d": "Napíš názov piesne a bot ju vo vysokej kvalite pustí v hlasovom chate skupiny. Poradie, náhodné prehrávanie a opakovanie v cene.",
+"f2": "Pozerajte spolu",
+"f2d": "Filmy, seriály a klipy synchronizovane s priateľmi: reakcie, chat a hlasový rozhovor.",
+"f3": "Živá TV",
+"f3d": "Národné kanály tvojej krajiny jedným ťuknutím — pozerajte spolu v miestnosti.",
+"f4": "Rádio",
+"f4d": "Tisíce živých rádií z celého sveta, zoradené podľa žánru.",
+"f5": "Texty piesní",
+"f5d": "Text prehrávanej piesne beží ako pri karaoke. Nájde pieseň aj podľa riadku, ktorý si pamätáš.",
+"f6": "Hry a turnaj",
+"f6d": "Uhádni pieseň, „Dokonči text“ a týždenný turnaj medzi skupinami.",
+"f7": "Objavné karty",
+"f7d": "Potiahni doprava = páči sa, doľava = ďalej. Objavuj nové piesne z rebríčkov svojej krajiny.",
+"f8": "20 jazykov",
+"f8d": "Nech skupina zvolí akýkoľvek jazyk, príkazy, menu aj obsah sa prispôsobia jazyku a krajine.",
+"s1_eye": "Pozerajte spolu",
+"s1_h": "Ako na jednom gauči, aj keď ste ďaleko",
+"s1_p": "Otvor video a pozvi priateľov. Všetci vidia rovnakú scénu v rovnakej chvíli.",
+"s1_t1": "Okamžité reakcie a živý chat",
+"s1_t2": "Hlasový rozhovor v miestnosti",
+"s1_t3": "Jedným ťuknutím do hlasového chatu skupiny",
+"s2_eye": "Tvoja hudba",
+"s2_h": "Čím viac počúvaš, tým viac je tvoja",
+"s2_p": "Tvoj profil ukazuje čas počúvania, obľúbených interpretov a získané odznaky.",
+"s2_t1": "Páči sa mi a vlastné playlisty",
+"s2_t2": "Stránky interpretov a populárne piesne",
+"s2_t3": "Ovládanie z uzamknutej obrazovky",
+"how_eye": "Ako to funguje",
+"how_h": "Začni v troch krokoch",
+"st1": "Pridaj bota do skupiny",
+"st1d": "Ťukni na „Pridať do skupiny“, vyber skupinu a sprav bota administrátorom.",
+"st2": "Spusti hlasový chat",
+"st2d": "Otvor v skupine hlasový chat; náš asistenčný účet sa pripojí sám.",
+"st3": "Vyžiadaj si pieseň",
+"st3d": "Napíš <code>/prehrat názov piesne</code> a hudba začne hrať. Všetky príkazy: <code>/pomoc</code>.",
+"lang_eye": "Jazyky",
+"lang_h": "Odkiaľkoľvek na svete, v tvojom jazyku",
+"lang_p": "Každý jazyk je starostlivo preložený; hudba, TV a rádio pochádzajú priamo z danej krajiny.",
+"band_h": "Oživ svoju skupinu ešte dnes",
+"band_p": "Zadarmo. Bez nastavovania. Pripravené za minútu.",
+"community": "Kanál komunity",
+"contact": "Kontakt",
+"owner": "Majiteľ"
+},
+"ja": {
+"nav_features": "機能",
+"nav_how": "使い方",
+"nav_langs": "言語",
+"open_tg": "Telegramで開く",
+"pill_new": "NEW",
+"pill": "発見カード、プロフィール、大会が登場",
+"h1a": "Telegramで一緒に聴こう、",
+"h1b": "一緒に観よう。",
+"lead": "グループのボイスチャットで曲を流し、友だちと同時に動画を観て、テレビやラジオをライブで楽しもう。すべてTelegramの中で、インストール不要。",
+"add_group": "グループに追加",
+"open_app": "アプリを開く",
+"trust": "20言語・無料",
+"feat_eye": "機能",
+"feat_h": "ひとつのボットにすべてを",
+"feat_sub": "音楽からライブ配信、ゲームから歌詞まで。グループを盛り上げるすべてが一か所に。",
+"f1": "ボイスチャットで音楽",
+"f1d": "曲名を入力すると、ボットがグループのボイスチャットで高音質再生。キュー、シャッフル、リピートも搭載。",
+"f2": "一緒に観る",
+"f2d": "映画・ドラマ・MVを友だちと同時に。リアクション、チャット、音声通話も。",
+"f3": "ライブTV",
+"f3d": "あなたの国の地上波チャンネルをワンタップで。ルームで一緒に観られます。",
+"f4": "ラジオ",
+"f4d": "世界中の数千のライブラジオを、ジャンル別に。",
+"f5": "歌詞",
+"f5d": "再生中の曲の歌詞がカラオケのように流れます。覚えている一節から曲を探すことも。",
+"f6": "ゲームと大会",
+"f6d": "曲当て、「歌詞の続き当て」、グループ対抗の週間大会。",
+"f7": "発見カード",
+"f7d": "右スワイプでいいね、左でスキップ。あなたの国のチャートから新しい曲を見つけよう。",
+"f8": "20言語",
+"f8d": "グループが選んだ言語に合わせて、コマンド・メニュー・コンテンツがその言語と国に対応します。",
+"s1_eye": "一緒に観る",
+"s1_h": "離れていても、同じソファにいるように",
+"s1_p": "動画を開いて友だちを招待。みんなが同じ場面を同じ瞬間に観られます。",
+"s1_t1": "即時リアクションとライブチャット",
+"s1_t2": "ルームで音声通話",
+"s1_t3": "ワンタップでグループのボイスチャットに再生",
+"s2_eye": "あなたの音楽",
+"s2_h": "聴くほどに、あなただけのものに",
+"s2_p": "プロフィールには再生時間、好きなアーティスト、獲得したバッジが表示されます。",
+"s2_t1": "いいねと自分だけのプレイリスト",
+"s2_t2": "アーティストページと人気曲",
+"s2_t3": "ロック画面から操作",
+"how_eye": "使い方",
+"how_h": "3ステップで始めよう",
+"st1": "ボットをグループに追加",
+"st1d": "「グループに追加」をタップしてグループを選び、ボットを管理者にします。",
+"st2": "ボイスチャットを開始",
+"st2d": "グループでボイスチャットを開くと、アシスタントアカウントが自動で参加します。",
+"st3": "曲をリクエスト",
+"st3d": "<code>/再生 曲名</code> と入力すれば音楽がスタート。すべてのコマンドは <code>/ヘルプ</code>。",
+"lang_eye": "言語",
+"lang_h": "世界のどこからでも、あなたの言語で",
+"lang_p": "すべての言語を丁寧に翻訳。音楽・テレビ・ラジオはその国のものが届きます。",
+"band_h": "今すぐグループを盛り上げよう",
+"band_p": "無料。設定不要。1分で準備完了。",
+"community": "コミュニティチャンネル",
+"contact": "お問い合わせ",
+"owner": "オーナー"
+},
+"zh": {
+"nav_features": "功能",
+"nav_how": "使用方法",
+"nav_langs": "语言",
+"open_tg": "在 Telegram 中打开",
+"pill_new": "新",
+"pill": "发现卡片、个人主页和锦标赛上线了",
+"h1a": "在 Telegram 上一起听，",
+"h1b": "一起看。",
+"lead": "在群组语音聊天里播放歌曲，和朋友同时看视频，打开电视和电台直播。全部在 Telegram 内完成，无需安装任何东西。",
+"add_group": "添加到群组",
+"open_app": "打开应用",
+"trust": "20 种语言，免费",
+"feat_eye": "功能",
+"feat_h": "一个机器人，全部搞定",
+"feat_sub": "从音乐到直播，从游戏到歌词：让群组热闹起来的一切，都在这里。",
+"f1": "语音聊天放歌",
+"f1d": "输入歌名，机器人就在群组语音聊天中高音质播放。队列、随机和循环一应俱全。",
+"f2": "一起看",
+"f2d": "和朋友同步看电影、剧集和 MV：发送表情回应、聊天、语音通话。",
+"f3": "电视直播",
+"f3d": "一键打开你所在国家的电视频道，在房间里一起看。",
+"f4": "电台",
+"f4d": "来自全世界的数千个电台直播，按风格分类。",
+"f5": "歌词",
+"f5d": "正在播放的歌词像卡拉 OK 一样滚动。记得一句歌词也能找到歌。",
+"f6": "游戏与锦标赛",
+"f6d": "猜歌、“接歌词”以及群组之间的每周锦标赛。",
+"f7": "发现卡片",
+"f7d": "右滑喜欢，左滑跳过。从你所在国家的榜单中发现新歌。",
+"f8": "20 种语言",
+"f8d": "群组选择哪种语言，命令、菜单和内容就跟随该语言与国家。",
+"s1_eye": "一起看",
+"s1_h": "相隔再远，也像坐在同一张沙发上",
+"s1_p": "打开一个视频，邀请朋友。大家在同一时刻看到同一画面。",
+"s1_t1": "即时表情回应和实时聊天",
+"s1_t2": "房间内语音通话",
+"s1_t3": "一键在群组语音聊天中播放",
+"s2_eye": "你的音乐",
+"s2_h": "越听，越懂你",
+"s2_p": "个人主页显示你的收听时长、最爱的歌手和获得的徽章。",
+"s2_t1": "喜欢的歌曲和自己的歌单",
+"s2_t2": "歌手页面和热门歌曲",
+"s2_t3": "锁屏控制",
+"how_eye": "使用方法",
+"how_h": "三步开始",
+"st1": "把机器人加到群组",
+"st1d": "点击“添加到群组”，选择你的群组，并将机器人设为管理员。",
+"st2": "开启语音聊天",
+"st2d": "在群组中开启语音聊天，我们的助手账号会自动加入。",
+"st3": "点歌",
+"st3d": "输入 <code>/播放 歌名</code>，音乐就开始了。全部命令：<code>/帮助</code>。",
+"lang_eye": "语言",
+"lang_h": "无论身在何处，都用你的语言",
+"lang_p": "每种语言都经过用心翻译；音乐、电视和电台都来自该国本地。",
+"band_h": "现在就让群组热闹起来",
+"band_p": "免费。无需设置。一分钟就绪。",
+"community": "社区频道",
+"contact": "联系我们",
+"owner": "所有者"
+},
+"ko": {
+"nav_features": "기능",
+"nav_how": "사용 방법",
+"nav_langs": "언어",
+"open_tg": "Telegram에서 열기",
+"pill_new": "NEW",
+"pill": "디스커버 카드, 프로필, 토너먼트가 추가됐어요",
+"h1a": "Telegram에서 함께 듣고,",
+"h1b": "함께 보세요.",
+"lead": "그룹 음성 채팅에서 노래를 틀고, 친구들과 동시에 영상을 보고, 실시간 TV와 라디오를 켜세요. 모두 Telegram 안에서, 설치 없이.",
+"add_group": "그룹에 추가",
+"open_app": "앱 열기",
+"trust": "20개 언어, 무료",
+"feat_eye": "기능",
+"feat_h": "하나의 봇에 모든 것을",
+"feat_sub": "음악부터 라이브 방송, 게임부터 가사까지. 그룹을 살아나게 하는 모든 것이 한곳에.",
+"f1": "음성 채팅에서 음악",
+"f1d": "노래 제목을 입력하면 봇이 그룹 음성 채팅에서 고음질로 재생해요. 대기열, 셔플, 반복 지원.",
+"f2": "함께 보기",
+"f2d": "영화, 드라마, 뮤직비디오를 친구들과 동시에. 리액션, 채팅, 음성 대화까지.",
+"f3": "실시간 TV",
+"f3d": "내 나라의 지상파 채널을 한 번의 탭으로 열고 방에서 함께 보세요.",
+"f4": "라디오",
+"f4d": "전 세계 수천 개의 실시간 라디오를 장르별로.",
+"f5": "가사",
+"f5d": "재생 중인 노래의 가사가 노래방처럼 흘러가요. 기억나는 한 구절로도 노래를 찾아줘요.",
+"f6": "게임과 토너먼트",
+"f6d": "노래 맞히기, ‘가사 이어 부르기’, 그룹 간 주간 토너먼트.",
+"f7": "디스커버 카드",
+"f7d": "오른쪽으로 밀면 좋아요, 왼쪽은 건너뛰기. 내 나라 차트에서 새 노래를 발견하세요.",
+"f8": "20개 언어",
+"f8d": "그룹이 어떤 언어를 고르든 명령어, 메뉴, 콘텐츠가 그 언어와 나라에 맞춰져요.",
+"s1_eye": "함께 보기",
+"s1_h": "멀리 있어도 같은 소파에 앉은 것처럼",
+"s1_p": "영상을 열고 친구들을 초대하세요. 모두가 같은 순간에 같은 장면을 봐요.",
+"s1_t1": "즉각적인 리액션과 실시간 채팅",
+"s1_t2": "방에서 음성 대화",
+"s1_t3": "한 번의 탭으로 그룹 음성 채팅에서 재생",
+"s2_eye": "나의 음악",
+"s2_h": "들을수록 나만의 것이 돼요",
+"s2_p": "프로필에서 청취 시간, 좋아하는 아티스트, 획득한 배지를 볼 수 있어요.",
+"s2_t1": "좋아요와 나만의 플레이리스트",
+"s2_t2": "아티스트 페이지와 인기 곡",
+"s2_t3": "잠금 화면에서 제어",
+"how_eye": "사용 방법",
+"how_h": "세 단계로 시작하기",
+"st1": "봇을 그룹에 추가",
+"st1d": "‘그룹에 추가’를 누르고 그룹을 고른 뒤 봇을 관리자로 지정하세요.",
+"st2": "음성 채팅 시작",
+"st2d": "그룹에서 음성 채팅을 열면 어시스턴트 계정이 자동으로 참여해요.",
+"st3": "노래 신청",
+"st3d": "<code>/재생 노래 제목</code>을 입력하면 음악이 시작돼요. 모든 명령어: <code>/도움말</code>.",
+"lang_eye": "언어",
+"lang_h": "세계 어디서든, 나의 언어로",
+"lang_p": "모든 언어를 정성껏 번역했어요. 음악, TV, 라디오는 그 나라 현지의 것이에요.",
+"band_h": "지금 그룹을 살아나게 하세요",
+"band_p": "무료. 설정 불필요. 1분이면 준비 완료.",
+"community": "커뮤니티 채널",
+"contact": "문의",
+"owner": "소유자"
+}
+};
+const KU = '<svg viewBox="0 0 30 20" width="1.15em" height="0.8em" style="border-radius:2px;vertical-align:-.1em"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.7" fill="#ed2024"/><rect y="13.3" width="30" height="6.7" fill="#278e43"/><g fill="#febd11" transform="translate(15 10)"><circle r="2.6"/>' + Array.from({length: 21}, (_, i) => `<path d="M0-5.2 0.6-2.8-0.6-2.8z" transform="rotate(${i * 360 / 21})"/>`).join("") + '</g></svg>';
+const flag = f => f === "KU" ? KU : f;
+let L = "tr";
+function apply(l) {
+  const d = I[l] || I.en || I.tr, base = I.tr;
+  L = l; document.documentElement.lang = l;
+  document.documentElement.dir = (l === "ar" || l === "fa") ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(el => { const k = el.dataset.i, v = d[k] != null ? d[k] : base[k]; if (v != null) el.innerHTML = v; });
+  const cur = LANGS.find(x => x[0] === l) || LANGS[0];
+  document.getElementById("langcur").innerHTML = flag(cur[1]) + " " + cur[2];
+  document.querySelectorAll("#langlist a").forEach(a => a.classList.toggle("on", a.dataset.l === l));
+  try { localStorage.setItem("gm_lang", l) } catch (e) {}
+}
+document.getElementById("langlist").innerHTML = LANGS.map(x => `<li><a href="#" data-l="${x[0]}"><span>${flag(x[1])}</span>${x[2]}</a></li>`).join("");
+document.getElementById("langchips").innerHTML = LANGS.map(x => `<span>${flag(x[1])} ${x[2]}</span>`).join("");
+document.getElementById("langlist").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); apply(a.dataset.l); document.getElementById("lang").classList.remove("open") };
+document.getElementById("langbtn").onclick = e => { e.stopPropagation(); document.getElementById("lang").classList.toggle("open") };
+document.addEventListener("click", () => document.getElementById("lang").classList.remove("open"));
+let start = "tr";
+try { start = localStorage.getItem("gm_lang") || "" } catch (e) {}
+if (!start) { const n = (navigator.language || "tr").slice(0, 2).toLowerCase(); start = LANGS.some(x => x[0] === n) ? n : "en" }
+apply(I[start] ? start : (I.en ? "en" : "tr"));
+document.getElementById("yr").textContent = new Date().getFullYear();
+addEventListener("scroll", () => document.getElementById("hdr").classList.toggle("scrolled", scrollY > 10), {passive: true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), {threshold: .12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
